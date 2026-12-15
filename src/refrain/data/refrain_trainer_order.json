@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "notes": "Order, formats and field conditions are authoritative; imported Pokémon come from trainers.party. Each encounter is one Next/Previous step. Rows within gauntlets are separately selectable. For split doubles, the gap between trainers is visual only and does not count as a Pokémon.",
+  "encounters": [
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_MAY_ROUTE_103_TREECKO"
+          ],
+          "format": "single"
+        }
+      ],
+      "name": "Route 103 Rival Sprigatito"
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_BRENDAN_ROUTE_103_TORCHIC"
+          ],
+          "format": "single"
+        }
+      ],
+      "name": "Route 103 Rival Fennekin"
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_BRENDAN_ROUTE_103_MUDKIP"
+          ],
+          "format": "single"
+        }
+      ],
+      "name": "Route 103 Rival Popplio"
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_YOUNGSTER_JOEY_103"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_ANDREW"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_MARCOS"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_MIGUEL_1"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_RHETT"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_TIANA"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_GERALD"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_AMY_AND_LIV_1"
+          ],
+          "format": "true-double"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_JONAS"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_DAISY"
+          ],
+          "format": "single",
+          "field": {
+            "terrain": "Grassy"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_TIMMY"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_MAY_ROUTE_110_TREECKO"
+          ],
+          "format": "single"
+        }
+      ],
+      "name": "Route 110 Rival Sprigatito"
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_BRENDAN_ROUTE_110_TORCHIC"
+          ],
+          "format": "single"
+        }
+      ],
+      "name": "Route 110 Rival Fennekin"
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_BRENDAN_ROUTE_110_MUDKIP"
+          ],
+          "format": "single"
+        }
+      ],
+      "name": "Route 110 Rival Popplio"
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_EDWIN_1"
+          ],
+          "format": "single"
+        },
+        {
+          "trainerIds": [
+            "TRAINER_JOSEPH"
+          ],
+          "format": "single"
+        },
+        {
+          "trainerIds": [
+            "TRAINER_EDWARD"
+          ],
+          "format": "single"
+        },
+        {
+          "trainerIds": [
+            "TRAINER_ALYSSA"
+          ],
+          "format": "single"
+        }
+      ],
+      "name": "Collector Edwin → Collector Kirk → Collector Edward → Cooltrainer Alexis"
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_DALE"
+          ],
+          "format": "single",
+          "displayNames": {
+            "TRAINER_DALE": "Fisherman Rodney"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_ROSE_1",
+            "TRAINER_DEANDRE"
+          ],
+          "format": "split-double"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_WADE",
+            "TRAINER_DALTON_1"
+          ],
+          "format": "split-double"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_VIVIAN"
+          ],
+          "format": "single",
+          "field": {
+            "terrain": "Electric"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_BEN"
+          ],
+          "format": "single",
+          "field": {
+            "terrain": "Electric"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_SHAWN"
+          ],
+          "format": "single",
+          "field": {
+            "terrain": "Electric"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_WATTSON_1"
+          ],
+          "format": "single",
+          "field": {
+            "terrain": "Electric"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_ANNA_AND_MEG_1"
+          ],
+          "format": "true-double"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_ISAAC_1"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_MARIA_1"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_DYLAN_1"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_MELINA",
+            "TRAINER_AISHA"
+          ],
+          "format": "split-double"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_DEREK"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_BRANDI"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_LYDIA_1"
+          ],
+          "format": "single",
+          "field": {
+            "weather": "Sun",
+            "note": "Drought/Sun"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_MIKE_2"
+          ],
+          "format": "single",
+          "note": "Deep Fog; UNC has no fog setting, so weather remains clear."
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_MIKE_1"
+          ],
+          "format": "single",
+          "field": {
+            "weather": "Rain",
+            "note": "Drizzle"
+          }
+        }
+      ],
+      "name": "Prodigy Jan"
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_CLARK",
+            "TRAINER_JOHNSON"
+          ],
+          "format": "split-double"
+        },
+        {
+          "trainerIds": [
+            "TRAINER_KAREN_1",
+            "TRAINER_DEVAN"
+          ],
+          "format": "split-double"
+        },
+        {
+          "trainerIds": [
+            "TRAINER_CALVIN_1"
+          ],
+          "format": "single"
+        }
+      ],
+      "name": "Rustboro Gauntlet — Clark & Johnson → Karen & Devan → Calvin"
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_JOSE"
+          ],
+          "format": "single"
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_JOSH"
+          ],
+          "format": "single",
+          "field": {
+            "weather": "Sand"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_TOMMY"
+          ],
+          "format": "single",
+          "field": {
+            "weather": "Sand"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_ELI"
+          ],
+          "format": "single",
+          "field": {
+            "weather": "Sand"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_MARC"
+          ],
+          "format": "single",
+          "field": {
+            "weather": "Sand"
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        {
+          "trainerIds": [
+            "TRAINER_ROXANNE_1"
+          ],
+          "format": "true-double",
+          "field": {
+            "weather": "Sand"
+          }
+        }
+      ]
+    }
+  ]
+}

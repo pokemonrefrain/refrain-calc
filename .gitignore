@@ -1,0 +1,22 @@
+dist/
+node_modules/
+eslint-cache/
+.eslintcache
+.DS_Store
+Thumbs.db
+pnpm-debug.log
+npm-debug.log
+
+# Local development artifacts
+__pycache__/
+*.pyc
+*.bak
+*.backup.*
+*.backup-*
+*.inventory-backup-*
+*.import-clear-backup-*
+*.before-inventory-clear-*
+*.pre-magneton-*
+trainer_import_audit.tsv
+trainer_import_warnings.txt
+.tsbuildinfo
