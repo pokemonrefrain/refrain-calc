@@ -45,7 +45,7 @@ export function calculateBWXY(
   field: Field,
   defenderFriend?: Pokemon
 ) {
-  // #region Initial
+                    
 
   checkAirLock(attacker, field);
   checkAirLock(defender, field);
@@ -175,8 +175,8 @@ export function calculateBWXY(
     (defender.named('Groudon', 'Groudon-Primal') && defender.hasItem('Red Orb')) ||
     (defender.named('Kyogre', 'Kyogre-Primal') && defender.hasItem('Blue Orb'));
 
-  // The last case only applies when the Pokemon is holding the Mega Stone that matches its species
-  // (or when it's already a Mega-Evolution)
+                                                                                                   
+                                            
   if (!resistedKnockOffDamage && defender.item) {
     const item = gen.items.get(toID(defender.item))!;
     resistedKnockOffDamage = !!(item.megaEvolves && defender.name.includes(item.megaEvolves));
@@ -280,8 +280,8 @@ export function calculateBWXY(
 
   const turnOrder = attacker.stats.spe > defender.stats.spe ? 'first' : 'last';
 
-  // #endregion
-  // #region Base Power
+               
+                       
 
   let basePower: number;
 
@@ -340,7 +340,7 @@ export function calculateBWXY(
     break;
   case 'Assurance':
     basePower = move.bp * (defender.hasAbility('Parental Bond (Child)') ? 2 : 1);
-    // NOTE: desc.attackerAbility = 'Parental Bond' will already reflect this boost
+                                                                                   
     break;
   case 'Wake-Up Slap':
     basePower = move.bp * (defender.hasStatus('slp') ? 2 : 1);
@@ -398,7 +398,7 @@ export function calculateBWXY(
       }
     }
     break;
-  // Triple Kick's damage doubles after each consecutive hit (10, 20, 30), this is a hack
+                                                                                         
   case 'Triple Kick':
     basePower = move.hits === 2 ? 15 : move.hits === 3 ? 30 : 10;
     desc.moveBP = basePower;
@@ -419,7 +419,7 @@ export function calculateBWXY(
 
   const bpMods = [];
 
-  // Use BasePower after moves with custom BP to determine if Technician should boost
+                                                                                     
   if ((attacker.hasAbility('Technician') && basePower <= 60) ||
       (attacker.hasAbility('Flare Boost') &&
        attacker.hasStatus('brn') && move.category === 'Special') ||
@@ -552,8 +552,8 @@ export function calculateBWXY(
     }
   }
 
-  // It's not actually clear if the terrain modifiers are base damage mods like weather or are
-  // base power mods like in Gen 7+, but the research doesn't exist for this yet so we match PS here
+                                                                                              
+                                                                                                    
   if (isGrounded(attacker, field)) {
     if ((field.hasTerrain('Electric') && move.hasType('Electric')) ||
         (field.hasTerrain('Grassy') && move.hasType('Grass'))
@@ -573,8 +573,8 @@ export function calculateBWXY(
 
   basePower = OF16(Math.max(1, pokeRound((basePower * chainMods(bpMods, 41, 2097152)) / 4096)));
 
-  // #endregion
-  // #region (Special) Attack
+               
+                             
 
   let attack: number;
   const attackSource = move.named('Foul Play') ? defender : attacker;
@@ -595,7 +595,7 @@ export function calculateBWXY(
     desc.attackBoost = attackSource.boosts[attackStat];
   }
 
-  // unlike all other attack modifiers, Hustle gets applied directly
+                                                                    
   if (attacker.hasAbility('Hustle') && move.category === 'Physical') {
     attack = pokeRound((attack * 3) / 2);
     desc.attackerAbility = attacker.ability;
@@ -673,8 +673,8 @@ export function calculateBWXY(
 
   attack = OF16(Math.max(1, pokeRound((attack * chainMods(atMods, 410, 131072)) / 4096)));
 
-  // #endregion
-  // #region (Special) Defense
+               
+                              
 
   let defense: number;
   const defenseStat = move.overrideDefensiveStat || move.category === 'Physical' ? 'def' : 'spd';
@@ -692,7 +692,7 @@ export function calculateBWXY(
     desc.defenseBoost = defender.boosts[defenseStat];
   }
 
-  // unlike all other defense modifiers, Sandstorm SpD boost gets applied directly
+                                                                                  
   if (field.hasWeather('Sand') && defender.hasType('Rock') && !hitsPhysical) {
     defense = pokeRound((defense * 3) / 2);
     desc.weather = field.weather;
@@ -746,8 +746,8 @@ export function calculateBWXY(
 
   defense = OF16(Math.max(1, pokeRound((defense * chainMods(dfMods, 410, 131072)) / 4096)));
 
-  // #endregion
-  // #region Damage
+               
+                   
 
   let baseDamage = getBaseDamage(attacker.level, basePower, attack, defense);
 
@@ -778,8 +778,8 @@ export function calculateBWXY(
     desc.isCritical = isCritical;
   }
 
-  // the random factor is applied between the crit mod and the stab mod, so don't apply anything
-  // below this until we're inside the loop
+                                                                                                
+                                           
   let stabMod = 4096;
   if (attacker.hasType(move.type)) {
     if (attacker.hasAbility('Adaptability')) {
@@ -921,7 +921,7 @@ export function calculateBWXY(
         }
       }
 
-      // the Pokémon hits THEN the stat rises / lowers
+                                                      
       if (hasWhiteHerb && attacker.boosts[attackStat] < 0 && !usedWhiteHerb) {
         dropCount += move.dropsStats * simpleMultiplier;
         usedWhiteHerb = true;
@@ -935,7 +935,7 @@ export function calculateBWXY(
 
   result.damage = childDamage ? [damage, childDamage] : damage;
 
-  // #endregion
+               
 
   return result;
 }

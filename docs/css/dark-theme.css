@@ -1,7 +1,7 @@
-/* Dark mode styles */
+                      
 
 :root {
-    /* Should make it easier to change colors in the future */
+                                                              
     --text: #e4e4e4;
     --background: #1b1b1b;
 
@@ -27,11 +27,11 @@ a.links-lighten:visited {
 a.links-lighten:visited:hover {
     color: #DACAF7;
 }
-/* Select2 Dropdown stylings */
+                               
 
 .select2-container .select2-choice {
     background: var(--background);
     background-image: var(--background-image);
-    /* Not fully satisfied w/ this gradient, but it's w/e */
+                                                            
     color: var(--text);
 }

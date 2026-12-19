@@ -1,5 +1,5 @@
-/*this file is intented to be the host of the class that make the link between the calc, and the ui
- */
+                                                                                                   
+   
 
 class CalcGateway{
     constructor(){
@@ -12,115 +12,154 @@ class CalcGateway{
         this.setup()
        
     }
-    setup(){
-        $(".ic").click((ev)=>{this.calcTrigger(ev)});
-	    $(".calc-trigger").bind("change keyup drop", (ev)=>{this.calcTrigger(ev)});
+    setup() {
+        $(document).on("change keyup drop", ".calc-trigger", () => this.calcTrigger());
+        $(document).on("click", ".ic, #double-one, #double-two", () => this.calcTrigger());
     }
-    calcTrigger(){
-        // when in 2 v 1 mode, the calculation may trigger an ever ending loop because it changes panel
-        // which then cause calc trigger to be called again
-        // that's why the calc gateway close itself while the last calculation hasn't done
-        if (this.isGateClosed) return
-        this.launchCalculation()
-    }
-    prepareDouble(topActive, topInactive, bot){
-        /*  Since i take rigor not to change more than once the panel
-        i have to know if the top row is active or not, since top row is always p2 
-        and bot row is always p3
-        the arguments are select values not boolean as it might suggest!
-        */
-        // save the weather
-        var savedWeather = $("input:radio[name='weather']:checked").val();
-        savedWeather = savedWeather ? savedWeather.charAt(0).toLowerCase() + savedWeather.slice(1): "clear";
-        const p1 = P1.createPokemon()
 
-        var p2, p3
-        if (topActive) { // simple
-            p2 = P2.createPokemon()
-            P2.select = bot
-            // switch back to the previously selected weather for the calculation
-            // not to be troubled by weather summoning ability like drought
-            $('#'+ savedWeather).prop("checked", true);
-            p3 = P2.createPokemon()
-        } else { // just invert the logic
-            p3 = P2.createPokemon()
-            P2.select = topInactive
-            // switch back to the previously selected weather for the calculation
-            // not to be troubled by weather summoning ability like drought
-            $('#'+ savedWeather).prop("checked", true);
-            p2 = P2.createPokemon()
-        }
-        $('#'+ savedWeather).prop("checked", true);
-        const result = this.performCalculations(p1, p2, p3);
-        P1.stats.spFinal = p1.stats.spe
-        P2.stats.spFinal = p2.stats.spe
-        this.display.display(result[0])
-        this.display2.display(result[1])
+    calcTrigger() {
+        if (this.isGateClosed || this.timeoutCalc) return;
+        this.timeoutCalc = true;
+        queueMicrotask(() => {
+            this.timeoutCalc = false;
+            this.launchCalculation();
+        });
     }
-    prepareSingle(){
-        const p1 = P1.createPokemon()
-        const p2 = P2.createPokemon()
-        const result = this.performCalculations(p1, p2);
-        P1.stats.spFinal = p1.stats.spe
-        P2.stats.spFinal = p2.stats.spe
-        this.display.display(result[0])
+
+    showModifiedSpeeds(p1, p2, field) {
+        const left = p1.clone();
+        const right = p2.clone();
+        this.checkStatBoost(left, right);
+        const move = new calc.Move(gen, "(No Move)");
+        const leftResult = calc.calculate(gen, left, right, move, field);
+        const rightResult = calc.calculate(gen, right, left, move, field.clone().swap());
+        P1.stats.spFinal = leftResult.attacker.stats.spe;
+        P2.stats.spFinal = rightResult.attacker.stats.spe;
     }
-    launchCalculation() {
-        this.isGateClosed = true;
-        if ($('#doubles-format').prop("checked")) {
-            var monRow1 = P2.box.monRow1
-            var monRow2 = P2.box.monRow2
-            var activeMon = P2.select
-            var dataSave = this.saveCurrentMon();
-            
-            if (monRow1 && monRow2) {
-                if (monRow1 != activeMon && monRow2 != activeMon) {
-                    // before i need to know on which row is the already selected
-                    // p2 always being the top row and p3 the bottom row 
-                    if (P2.box.rowActiveMon == 1){
-                        this.prepareDouble(activeMon,null,monRow2)
-                    } else {
-                        this.prepareDouble(null, activeMon, monRow1)
-                    }
-                } else if (monRow1 == activeMon) {
-                    this.prepareDouble(activeMon,null,monRow2)
-                } else if (monRow2 == activeMon) {
-                    this.prepareDouble(null,monRow1,activeMon)
-                    
+
+    pokemonForSelection(panel, selection) {
+        if (panel.select === selection) return panel.createPokemon();
+
+        const original = panel.select;
+        const previousStatus = panel.lastManualStatus;
+        const fields = Array.from(panel.panel[0].querySelectorAll("input, select"));
+        const values = fields.map(el => ({
+            value: el.value, checked: el.checked, disabled: el.disabled,
+            hidden: el.hidden, style: el.getAttribute("style"), dataSet: el.getAttribute("data-set")
+        }));
+        const displayFields = Array.from(panel.panel[0].querySelectorAll(
+            ".total, .max-hp, .berry-hp, .select2-chosen"
+        ));
+        const displayValues = displayFields.map(el => el.textContent);
+        const hpField = panel.stats.field_maxHP[0];
+        const previousMax = hpField.getAttribute("data-prev");
+        const hpBar = panel.stats.field_hpBar[0];
+        const hpClass = hpBar.className;
+        const hpStyle = hpBar.getAttribute("style");
+        const saveButton = document.getElementById("save-change");
+        const saveHidden = saveButton.hidden;
+        const controls = Array.from(document.querySelectorAll(
+            "fieldset.field-info input[type='checkbox'], fieldset.field-info input[type='radio']"
+        ));
+        const checked = controls.map(el => el.checked);
+
+        try {
+            panel.select = selection;
+            controls.forEach((el, i) => { el.checked = checked[i]; });
+            return panel.createPokemon();
+        } finally {
+            panel.select = original;
+            fields.forEach((el, i) => {
+                el.value = values[i].value;
+                if ("checked" in el) el.checked = values[i].checked;
+                el.disabled = values[i].disabled;
+                el.hidden = values[i].hidden;
+                for (const [attribute, value] of [["style", values[i].style], ["data-set", values[i].dataSet]]) {
+                    if (value === null) el.removeAttribute(attribute);
+                    else el.setAttribute(attribute, value);
                 }
-                P2.select = activeMon //switch back to the original pokemon
-                this.loadSavedMon(dataSave);
-            } else {
-                this.prepareSingle()
-            }
-        } else {
-            this.prepareSingle()
+            });
+            displayFields.forEach((el, i) => { el.textContent = displayValues[i]; });
+            panel.lastManualStatus = previousStatus;
+            if (previousMax === null) hpField.removeAttribute("data-prev");
+            else hpField.setAttribute("data-prev", previousMax);
+            hpBar.className = hpClass;
+            if (hpStyle === null) hpBar.removeAttribute("style");
+            else hpBar.setAttribute("style", hpStyle);
+            saveButton.hidden = saveHidden;
+            controls.forEach((el, i) => { el.checked = checked[i]; });
         }
-        P1.colorCoding()
-        this.isGateClosed = false;
     }
+
+    prepareDouble(topActive, topInactive, bot) {
+        const p1 = P1.createPokemon();
+        const p2 = this.pokemonForSelection(P2, topActive || topInactive);
+        const p3 = this.pokemonForSelection(P2, bot);
+        const result = this.performCalculations(p1, p2, p3);
+        this.display.display(result[0]);
+        this.display2.display(result[1]);
+    }
+
+    prepareSingle() {
+        const p1 = P1.createPokemon();
+        const p2 = P2.createPokemon();
+        const result = this.performCalculations(p1, p2);
+        this.display.display(result[0]);
+    }
+
+    launchCalculation() {
+        if (this.isGateClosed || !P1 || !P2 ||
+            !pokedex[P1.pokemonName] || !pokedex[P2.pokemonName]) return;
+
+        this.isGateClosed = true;
+        try {
+            this.showModifiedSpeeds(P1.createPokemon(), P2.createPokemon(), createField());
+
+            if ($("#doubles-format").prop("checked")) {
+                const row1 = P2.box.monRow1;
+                const row2 = P2.box.monRow2;
+                const active = P2.select;
+
+                if (row1 && row2) {
+                    if (row1 === active || (row2 !== active && P2.box.rowActiveMon === 1)) {
+                        this.prepareDouble(active, null, row2);
+                    } else {
+                        this.prepareDouble(null, row1, active);
+                    }
+                } else {
+                    this.prepareSingle();
+                }
+            } else {
+                this.prepareSingle();
+            }
+            P1.colorCoding();
+        } finally {
+            this.isGateClosed = false;
+        }
+    }
+
     performCalculations(p1, p2, p3, double) {
         var damageResults = new Array(2)
         double = double ? 2 : 0;
         var p1field = createField();
         var p2field = p1field.clone().swap();
-        var p1Save = p1.clone() //prevents double apply of initimate
+        var p1Save = p1.clone()                                     
         damageResults = this.calculateAllMoves(gen, p1, p1field, p2, p2field, double, p3);
         p1 = damageResults[0][0].attacker;
         p2 = damageResults[1][0].attacker;
         p1.maxDamages = [];
         p2.maxDamages = [];
         var fastestSide = p1.stats.spe > p2.stats.spe ? 0 : p1.stats.spe === p2.stats.spe ? "tie" : 1;
-        var highLowRoll = [[0, 0, 0],[0, 0, 0]] //move index, lowest highest, highest highest
-        var highestPrio = [[0, -7],[0, -7]];//move index, priority level
+        var highLowRoll = [[0, 0, 0],[0, 0, 0]]                                              
+        var highestPrio = [[0, -7],[0, -7]];                            
         var result, maxDamage;
         var zProtectAlerted = false;
         for (var i = 0; i < 4; i++) {
-            // P1
+                 
             result = damageResults[0][i];
             
             maxDamage = result.range()[1] * p1.moves[i].hits;
-            if (!zProtectAlerted && maxDamage > 0 && p1.item.indexOf(" Z") === -1 && p1field.defenderSide.isProtected && p1.moves[i].isZ) {
+            if (!zProtectAlerted && maxDamage > 0 && (p1.item || "").indexOf(" Z") === -1 && p1field.defenderSide.isProtected && p1.moves[i].isZ) {
                 alert('Although only possible while hacking, Z-Moves fully damage through protect without a Z-Crystal');
                 zProtectAlerted = true;
             }
@@ -133,10 +172,10 @@ class CalcGateway{
                 highestPrio[0] = [i, result.move.priority]
             }
 
-            // P2
+                 
             result = damageResults[1][i];
             maxDamage = result.range()[1] * p2.moves[i].hits;
-            if (!zProtectAlerted && maxDamage > 0 && p2.item.indexOf(" Z") === -1 && p2field.defenderSide.isProtected && p2.moves[i].isZ) {
+            if (!zProtectAlerted && maxDamage > 0 && (p2.item || "").indexOf(" Z") === -1 && p2field.defenderSide.isProtected && p2.moves[i].isZ) {
                 alert('Although only possible while hacking, Z-Moves fully damage through protect without a Z-Crystal');
                 zProtectAlerted = true;
             }
@@ -198,51 +237,9 @@ class CalcGateway{
         }
         return results;
     }
-    loadSavedMon(data) {
-        var dataField = document.getElementsByClassName("info-group i-f-o-stats")[0];
-        var typeField = dataField.previousElementSibling.children;
-        var statsField = dataField.children[0].children[1].children;
-        var propsField = dataField.nextElementSibling.children;
-        typeField[0].children[1].value = data.tp1;
-        typeField[0].children[2].value = data.tp2;
-        typeField[2].children[1].value = data.frm;
-        typeField[3].children[1].value = data.gdr;
-        typeField[4].children[1].value = data.lvl;
-        statsField[1].children[6].children[0].value = data.att;
-        statsField[2].children[6].children[0].value = data.def;
-        statsField[3].children[6].children[0].value = data.spa;
-        statsField[4].children[6].children[0].value = data.spd;
-        statsField[6].children[6].children[0].value = data.spe;
-        propsField[0].children[1].value = data.ntr;
-        propsField[1].children[1].value = data.abi;
-        propsField[2].children[1].value = data.itm;
-        propsField[3].children[1].value = data.sts;
-    }
-    saveCurrentMon() {
-        var data = document.getElementsByClassName("info-group i-f-o-stats")[0];
-        var type = data.previousElementSibling.children;
-        var stats = data.children[0].children[1].children;
-        var props = data.nextElementSibling.children;
-        return {
-            tp1: type[0].children[1].value,
-            tp2: type[0].children[2].value,
-            frm: type[2].children[1].value,
-            gdr: type[3].children[1].value,
-            lvl: type[4].children[1].value,
-            att: stats[1].children[6].children[0].value,
-            def: stats[2].children[6].children[0].value,
-            spa: stats[3].children[6].children[0].value,
-            spd: stats[4].children[6].children[0].value,
-            spe: stats[6].children[6].children[0].value,
-            ntr: props[0].children[1].value,
-            abi: props[1].children[1].value,
-            itm: props[2].children[1].value,
-            sts: props[3].children[1].value,
-        };
-    }
     activeAbilityStatsBoost(source){
-        //TODO, adapt it
-        // Stat boosting ability
+                        
+                                
         
         var stat2boost
         if (source.hasActiveAbility('Let\'s Roll')) {
@@ -263,7 +260,7 @@ class CalcGateway{
     getHighestStat(source, wonderRoomActive) {
         let def = source.stats.def;
         let spd = source.stats.spd;
-        // We do like abilities ignores Wonder Room
+                                                   
         if (wonderRoomActive) [def, spd] = [spd, def];
         let highestStats = 'atk';
         let highest = source.stats.atk;

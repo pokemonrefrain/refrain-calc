@@ -14,7 +14,7 @@ class MoveRow{
         this.defender = {}
         this.setup()
     }
-    //#region 
+              
     get name(){return this.field_name.text()}
     set name(val){this.field_name.text(val.replace("Hidden Power", "HP"))}
     get select(){return this.field_select.prop("checked")}
@@ -24,7 +24,7 @@ class MoveRow{
     }
     get damage(){return this.field_damage.text()}
     set damage(val){this.field_damage.text(val)}
-    //#endregion
+                
     setup(){
         this.panel.click(()=>{
             this.props.props.desc = this.desc
@@ -117,7 +117,7 @@ class CalcResults{
     get rolls(){return this.field_small_desc.text()}
     set rolls(val){this.field_small_desc.text(val)}
     setup(){
-        /* Click-to-copy function */
+                                    
         this.mainGroup.click(()=>{
             navigator.clipboard.writeText(this.mainGroup.text()).then(function () {
                 document.getElementById('tooltipText').style.visibility = 'visible';
@@ -128,20 +128,20 @@ class CalcResults{
         })
     }
     display(results){
-        /*{
-            fastestSide: fastestSide,
-            result: damageResults
-        }*/
+           
+                                     
+                                 
+           
         const toSelect1 = this.panelL.display(results.result[0],
              results.highLowRoll[0], results.highestPrio[0])
         const toSelect2 = this.panelR.display(results.result[1],
              results.highLowRoll[1], results.highestPrio[1])
         
-        /*  
-            If the opposite is faster (or tied) and the player side doesn't have higher priority move
-            then the opposite highest prio or highest damage is selected
-            results.fastestSide => 0 | tie | 1 <= following panels  
-        */
+            
+                                                                                                     
+                                                                        
+                                                                    
+          
         if (results.fastestSide && results.result[0][toSelect1].move.priority <= results.result[1][toSelect2].move.priority){
             this.panelR.moves[toSelect2].select = true
         } else {

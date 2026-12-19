@@ -6,7 +6,7 @@ import * as calc from 'calc';
 import * as tiers from './tiers.json';
 const toID = calc.toID;
 
-// prettier-ignore
+                  
 const TIERS = [
   'LC', 'NFE', 'UU', 'OU', 'Uber', 'NU', 'NUBL', 'UUBL', 'CAP', 'LC Uber', 'CAP LC',
   'CAP NFE', 'RU', 'RUBL', 'PU', '(PU)', 'PUBL', '(OU)', 'AG', '(Uber)', 'Illegal',
@@ -18,7 +18,7 @@ const TO_TIER = tiers as {[gen: number]: {[id: string]: Tier}};
 const STATS = ['hp', 'at', 'df', 'sa', 'sd', 'sp'] as const;
 type Stat = typeof STATS[number];
 
-// TODO: Migrate sets to calc.StatsTable
+                                        
 type StatsTable<T = number> = {[k in Stat]?: T};
 
 interface PokemonSet {
@@ -82,7 +82,7 @@ const TO_FORMAT: {[tier in Tier]?: Format} = {
   '(OU)': 'OU',
 };
 
-const RECENT_ONLY: Format[] = []; // Now unused, seems to confuse people
+const RECENT_ONLY: Format[] = [];                                       
 
 const GENS = ['RBY', 'GSC', 'ADV', 'DPP', 'BW', 'XY', 'SM', 'SS', 'SV'];
 const USAGE = ['OU', 'UU', 'RU', 'NU', 'PU', 'ZU', 'Uber', 'LC', 'Doubles'];
@@ -95,11 +95,11 @@ export async function importSets(dir: string) {
     for (const pokemon of Object.keys(calc.SPECIES[gen]).sort()) {
       await importSetsForPokemon(pokemon, gen, setsByPokemon);
       let sets = setsByPokemon[pokemon];
-      // If we can't find any sets for Gen 9 yet, just copy the Gen 8 sets instead...
+                                                                                     
       if (!sets && gen === 9) {
         await importSetsForPokemon(pokemon, 8, setsByPokemon);
         sets = setsByPokemon[pokemon];
-        // It might have been dexited from Gen 8, so try Gen 7
+                                                              
         if (!sets) {
           await importSetsForPokemon(pokemon, 7, setsByPokemon);
           sets = setsByPokemon[pokemon];
@@ -181,7 +181,7 @@ const FORMES: {[name: string]: string} = {
   'Keldeo-Resolute': 'Keldeo',
 };
 
-// TODO handle Gmax
+                   
 function toForme(pokemon: string) {
   if (pokemon.endsWith('-Totem')) return pokemon.slice(0, -6);
   if (pokemon.endsWith('-Gmax')) return pokemon.slice(0, -5);
@@ -191,7 +191,7 @@ function toForme(pokemon: string) {
 function toCalc(set: ps.DeepPartial<ps.PokemonSet>): PokemonSet {
   return {
     level: set.level || 100,
-    ability: set.ability, // TODO fixed?
+    ability: set.ability,               
     item: set.item,
     nature: set.nature,
     // @ts-ignore - npm pkg not updated yet

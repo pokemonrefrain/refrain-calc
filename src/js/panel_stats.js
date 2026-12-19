@@ -1,15 +1,15 @@
 class PanelStats{
     constructor(panel, props){
         this.panel = panel
-        this.props = props // parent propriety
-        // HP
+        this.props = props                    
+             
         this.hpDiv = panel.find('.hp')
         this.field_hpBase = this.hpDiv.find('.base')
         this.field_hpIV = this.hpDiv.find('.ivs')
         this.field_hpEV = this.hpDiv.find('.evs')
         this.field_hpDV = this.hpDiv.find('.dvs')
         this.field_hp = this.hpDiv.find('.total')
-        // Attack
+                 
         this.atDiv = panel.find('.at')
         this.field_atBase = this.atDiv.find('.base')
         this.field_atIV = this.atDiv.find('.ivs')
@@ -17,7 +17,7 @@ class PanelStats{
         this.field_atDV = this.hpDiv.find('.dvs')
         this.field_at= this.atDiv.find('.total')
         this.field_atBoost = this.atDiv.find('.boost')
-        // defense
+                  
         this.dfDiv = panel.find('.df')
         this.field_dfBase = this.dfDiv.find('.base')
         this.field_dfIV = this.dfDiv.find('.ivs')
@@ -25,7 +25,7 @@ class PanelStats{
         this.field_dfDV = this.hpDiv.find('.dvs')
         this.field_df = this.dfDiv.find('.total')
         this.field_dfBoost = this.dfDiv.find('.boost')
-        // Special Attack
+                         
         this.saDiv = panel.find('.sa')
         this.field_saBase = this.saDiv.find('.base')
         this.field_saIV = this.saDiv.find('.ivs')
@@ -33,7 +33,7 @@ class PanelStats{
         this.field_saDV = this.hpDiv.find('.dvs')
         this.field_sa = this.saDiv.find('.total')
         this.field_saBoost = this.saDiv.find('.boost')
-        // Special Defense
+                          
         this.sdDiv = panel.find('.sd')
         this.field_sdBase = this.sdDiv.find('.base')
         this.field_sdIV = this.sdDiv.find('.ivs')
@@ -41,7 +41,7 @@ class PanelStats{
         this.field_sdDV = this.hpDiv.find('.dvs')
         this.field_sd = this.sdDiv.find('.total')
         this.field_sdBoost = this.sdDiv.find('.boost')
-        // Speed
+                
         this.spDiv = panel.find('.sp')
         this.field_spBase = this.spDiv.find('.base')
         this.field_spIV = this.spDiv.find('.ivs')
@@ -50,22 +50,22 @@ class PanelStats{
         this.field_sp = this.spDiv.find('.total')
         this.field_spBoost = this.spDiv.find('.boost')
         this.field_spFinal = this.spDiv.find('.totalMod')
-        // GEN 1 Special
-        //doesn't i miss things?
+                        
+                                
         this.field_slDV = this.hpDiv.find('.dvs')
-        // Health
+                 
         this.field_dynamax = this.panel.find('.max')
         this.field_saltcure = this.panel.find(".saltcure")
         this.field_currentHP = this.panel.find('.current-hp')
         this.field_maxHP = this.panel.find('.max-hp')
         this.field_percentHP = this.panel.find('.percent-hp')
         this.field_hpBar = this.panel.find('.hpbar')
-        // Misc
+               
         this.field_berryHP = this.panel.find(".berry-hp")
-        // Events listeners
+                           
         this.setup()
     }
-    // #region getters & setters
+                                
     get hp(){return +this.field_hp.text()}
     set hp(val){this.field_hp.text(val)}
     get hpBase(){return +this.field_hpBase.val().replace(/\D/g, "")}
@@ -151,7 +151,7 @@ class PanelStats{
     set prevMaxHP(val){this.field_maxHP.attr('data-prev', val)}
     get percentHP(){return +this.field_percentHP.val()}
     set percentHP(val){this.field_percentHP.val(val)}
-    // #endregion
+                 
     fieldSanit(stat, field){
         const bounds = {
             "Base": [1, 255],
@@ -163,7 +163,7 @@ class PanelStats{
         this[stat + field] = Math.max(bounds[field][0], Math.min(bounds[field][1], this[stat + field]))
     }
     setup(){
-        // Stats events
+                       
         for (const stat of LEGACY_STATS[gen]) {
             const statsFields = ["Base", "IV", "EV", "Boost"]
             for (const field of statsFields){
@@ -183,7 +183,7 @@ class PanelStats{
                 }
             );
         }
-        //HP events
+                   
         this.field_currentHP.keyup(()=>{
             this.currentHP = Math.max(0, Math.min(this.maxHP, this.currentHP));
             this.calcPercentHP()
@@ -200,7 +200,7 @@ class PanelStats{
         })
     }
     setStats(stats){
-        //Pre Boosted Stats
+                           
         this.PBSat = stats.at
         this.PBSdf = stats.df
         this.PBSsa = stats.sa
@@ -230,7 +230,7 @@ class PanelStats{
             evs = this[stat + "EV"];
             if (stat !== "hp") nature = this.props.nature;
         }
-        // Shedinja still has 1 max HP during the effect even if its Dynamax Level is maxed (DaWoblefet)
+                                                                                                        
         var total = calc.calcStat(gen, legacyStatToStat(stat), base, ivs, evs, level, nature);
         if (gen > 7 && stat === "hp" && this.dynamax && total !== 1) {
             total *= 2;
@@ -252,7 +252,7 @@ class PanelStats{
         this.maxHP = total
         this.prevMaxHP = total
         this.calcCurrentHP(true);
-        //this.calcPercentHP(true);
+                                   
         this.field_currentHP.attr('data-set', true);
     }
     calcCurrentHP(skipDraw) {
@@ -283,7 +283,7 @@ class PanelStats{
         this.field_hpBar.css("background", "linear-gradient(to right, " + fillColor + " " + fillPercent + "%, white 0%");
     }
     showBerryHP() {
-        var BHP, PHP; //Brute HP or Percentage HP
+        var BHP, PHP;                            
         switch (this.props.item) {
             case "Oran Berry":
                 BHP = 10;

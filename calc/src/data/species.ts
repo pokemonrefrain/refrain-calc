@@ -3,7 +3,7 @@ import {toID, extend, DeepPartial, assignWithout} from '../util';
 
 export interface SpeciesData {
   readonly types: [I.TypeName] | [I.TypeName, I.TypeName];
-  // TODO: replace with baseStats
+                                 
   readonly bs: {
     hp: number;
     at: number;
@@ -13,12 +13,12 @@ export interface SpeciesData {
     sp: number;
     sl?: number;
   };
-  readonly weightkg: number; // weight
+  readonly weightkg: number;          
   readonly nfe?: boolean;
   readonly gender?: I.GenderName;
   readonly otherFormes?: string[];
   readonly baseSpecies?: string;
-  readonly abilities?: {0: string}; // ability
+  readonly abilities?: {0: string};           
 }
 
 const RBY: {[name: string]: SpeciesData} = {
@@ -798,7 +798,7 @@ const RBY: {[name: string]: SpeciesData} = {
 };
 
 const GSC_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
-  // gen 1 pokemon changes
+                          
   Abra: {bs: {sa: 105, sd: 55}},
   Aerodactyl: {bs: {sa: 60, sd: 75}},
   Alakazam: {bs: {sa: 135, sd: 85}},
@@ -950,7 +950,7 @@ const GSC_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
   Wigglytuff: {bs: {sa: 75, sd: 50}},
   Zapdos: {bs: {sa: 125, sd: 90}, gender: 'N'},
   Zubat: {bs: {sa: 30, sd: 40}},
-  // gen 2 pokemon
+                  
   Aipom: {types: ['Normal'], bs: {hp: 55, at: 70, df: 55, sa: 40, sd: 55, sp: 85}, weightkg: 11.5},
   Ampharos: {
     types: ['Electric'],
@@ -1484,7 +1484,7 @@ const GSC_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
 const GSC: {[name: string]: SpeciesData} = extend(true, {}, RBY, GSC_PATCH);
 
 const ADV_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
-  // gen 1 pokemon changes
+                          
   Abra: {abilities: {0: 'Synchronize'}},
   Aerodactyl: {abilities: {0: 'Rock Head'}},
   Alakazam: {abilities: {0: 'Synchronize'}},
@@ -1636,7 +1636,7 @@ const ADV_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
   Wigglytuff: {abilities: {0: 'Cute Charm'}},
   Zapdos: {abilities: {0: 'Pressure'}},
   Zubat: {abilities: {0: 'Inner Focus'}},
-  // gen 2 pokemon changes
+                          
   Aipom: {abilities: {0: 'Run Away'}},
   Ampharos: {abilities: {0: 'Static'}},
   Ariados: {abilities: {0: 'Swarm'}},
@@ -1737,7 +1737,7 @@ const ADV_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
   Wooper: {abilities: {0: 'Damp'}},
   Xatu: {abilities: {0: 'Synchronize'}},
   Yanma: {abilities: {0: 'Speed Boost'}},
-  // gen 3 pokemon
+                  
   Absol: {
     types: ['Dark'],
     bs: {hp: 65, at: 130, df: 60, sa: 75, sd: 60, sp: 75},
@@ -6679,8 +6679,8 @@ const SM_PATCH: {[name: string]: DeepPartial<SpeciesData>} = {
     gender: 'N',
     abilities: {0: 'Iron Fist'},
   },
-  // Meltan does NOT benefit from Eviolite and should not have nfe: true (credit: Anubis)
-  // https://smogon.com/forums/threads/sword-shield-battle-mechanics-research.3655528/post-8295399
+                                                                                         
+                                                                                                  
   Meltan: {
     types: ['Steel'],
     bs: {hp: 46, at: 65, df: 65, sa: 55, sd: 35, sp: 34},
@@ -9811,12 +9811,12 @@ class Specie implements I.Specie {
   readonly name: I.SpeciesName;
   readonly types!: [I.TypeName] | [I.TypeName, I.TypeName];
   readonly baseStats: Readonly<I.StatsTable>;
-  readonly weightkg!: number; // weight
+  readonly weightkg!: number;          
   readonly nfe?: boolean;
   readonly gender?: I.GenderName;
   readonly otherFormes?: I.SpeciesName[];
   readonly baseSpecies?: I.SpeciesName;
-  readonly abilities?: {0: I.AbilityName}; // ability
+  readonly abilities?: {0: I.AbilityName};           
 
   private static readonly EXCLUDE = new Set(['bs', 'otherFormes']);
 
@@ -9833,7 +9833,7 @@ class Specie implements I.Specie {
     baseStats.spd = gen >= 2 ? data.bs.sd : data.bs.sl;
     baseStats.spe = data.bs.sp;
     this.baseStats = baseStats as I.StatsTable;
-    // Hack for getting Gmax pokemon out of existence in Gen 9+
+                                                               
     if (data.otherFormes) {
       this.otherFormes = data.otherFormes as I.SpeciesName[];
       if (gen >= 9 && !['toxtricity', 'urshifu'].includes(this.id)) {

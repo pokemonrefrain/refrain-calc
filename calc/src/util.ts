@@ -23,7 +23,7 @@ export function assignWithout(
   }
 }
 
-// https://github.com/krzkaczor/ts-essentials v6.0.5
+                                                    
 // MIT License Copyright 2018-2019 Chris Kaczor
 export type Primitive = string | number | boolean | bigint | symbol | undefined | null;
 export type Builtin = Primitive | Function | Date | Error | RegExp;
@@ -49,7 +49,7 @@ export type DeepPartial<T> =
   : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
   : Partial<T>;
 
-// jQuery JavaScript Library v2.0.3
+                                   
 // Copyright 2005, 2013 jQuery Foundation, Inc. and other contributors
 const class2Type: {[c: string]: string} = {
   '[object Boolean]': 'boolean',
@@ -124,7 +124,7 @@ export function extend(this: any, ...args: any[]) {
 
   for (; i < length; i++) {
     if ((options = args[i]) != null) {
-      // tslint:disable-next-line: forin
+                                        
       for (name in options) {
         src = target[name];
         copy = options[name];

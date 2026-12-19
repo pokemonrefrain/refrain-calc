@@ -5,7 +5,7 @@ app.listen(3000, () => {
 	console.log("Server running on port 3000");
 });
 
-// parse application/json
+                         
 app.use(express.json())
 
 app.get("/calculate",(req, res, next) => {

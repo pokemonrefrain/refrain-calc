@@ -1,17 +1,17 @@
 
-/*
- * Pokemon Refrain - Gauntlet Row Display
- *
- * Display each battle in a gauntlet on its own row.
- * This script does not modify weather, terrain, or battle format.
- */
+  
+                                         
+  
+                                                    
+                                                                  
+   
 
 (function () {
     "use strict";
 
     window.REFRAIN_GAUNTLET_VERSION = "1.0";
 
-    // 1. Add the styling for separate trainer rows.
+                                                    
     const style = document.createElement("style");
 
     style.textContent = `
@@ -63,7 +63,7 @@
             border-color: #e4bf6a;
         }
 
-        /* Empty slot separating two trainers in a split double */
+                                                                  
 .refrain-gauntlet-gap {
     display: inline-block;
     width: 20px;
@@ -78,24 +78,24 @@
 
     document.head.appendChild(style);
 
-    // 2. Draw all battles in a gauntlet.
+                                         
     function drawGauntlet(box) {
 
         const area = box.panel[0];
         const trainer = box.props.trainer;
 
-        // Remove the previous trainer's custom layout.
+                                                       
         const previous = area.querySelector(".refrain-gauntlet");
 
         if (previous) {
             previous.remove();
         }
 
-        // Restore UNC's normal display by default.
+                                                   
         box.field_row1.removeClass("refrain-original-hidden");
         box.field_row2.removeClass("refrain-original-hidden");
 
-// Use custom rendering for gauntlets AND split doubles.
+                                                        
 if (!trainer || !Array.isArray(trainer.refrainRows)) {
     return;
 }
@@ -115,13 +115,13 @@ if (!isGauntlet && !isDoubleBattle) {
         const container = document.createElement("div");
         container.className = "refrain-gauntlet";
 
-        // Each refrainRows entry represents one battle.
+                                                        
         trainer.refrainRows.forEach((row, rowIndex) => {
 
             const section = document.createElement("section");
             section.className = "refrain-gauntlet-battle";
 
-            // Trainer name above each row.
+                                           
             const heading = document.createElement("div");
             heading.className = "refrain-gauntlet-heading";
             heading.textContent =
@@ -129,14 +129,14 @@ if (!isGauntlet && !isDoubleBattle) {
 
             section.appendChild(heading);
 
-            // Horizontal list of Pokemon.
+                                          
             const icons = document.createElement("div");
             icons.className = "refrain-gauntlet-icons";
 
 row.slots.forEach(monIndex => {
 
-    // Split doubles use null to mark the boundary
-    // between two independent trainer parties.
+                                                  
+                                               
     if (monIndex === null) {
         const gap = document.createElement("span");
 
@@ -157,7 +157,7 @@ row.slots.forEach(monIndex => {
                 image.title = mon.species + " - Lv. " + mon.level;
                 image.dataset.monIndex = monIndex;
 
-                // Clicking the icon selects that Pokemon.
+                                                          
                 image.addEventListener("click", function () {
 
                     icons.closest(".refrain-gauntlet")
@@ -179,7 +179,7 @@ row.slots.forEach(monIndex => {
             container.appendChild(section);
         });
 
-        // Insert the new layout underneath UNC's original box.
+                                                               
         const dropzone = area.querySelector(".dropzone");
 
         if (!dropzone) {
@@ -189,13 +189,13 @@ row.slots.forEach(monIndex => {
 
         dropzone.insertAdjacentElement("afterend", container);
 
-        // Hide the original sprites, but keep them in the DOM.
-        // UNC still uses them internally for damage calculations.
+                                                               
+                                                                  
         box.field_row1.addClass("refrain-original-hidden");
         box.field_row2.addClass("refrain-original-hidden");
     }
 
-    // 3. Run our drawing function whenever the trainer changes.
+                                                                
     const originalChangeTrainer = TrainerBox.prototype.changeTrainer;
 
     TrainerBox.prototype.changeTrainer = function () {
@@ -207,13 +207,13 @@ row.slots.forEach(monIndex => {
 })();
 
 
-/*
- * Pokemon Refrain - Trainer Field Navigation
- *
- * Reset field conditions when navigating between trainers.
- * Apply the battle format, terrain, and weather specified
- * in the imported trainer-order data.
- */
+  
+                                             
+  
+                                                           
+                                                          
+                                      
+   
 
 (function () {
     "use strict";
@@ -230,22 +230,22 @@ row.slots.forEach(monIndex => {
 
         if (!row || !fieldPanel) return;
 
-        // Reset ALL center-panel field controls.
-        // This includes weather, terrain, screens, hazards,
-        // Leech Seed, Ruin abilities, Gravity, and both sides.
+                                                 
+                                                            
+                                                               
         fieldPanel.querySelectorAll(
             'input[type="checkbox"], input[type="radio"]'
         ).forEach(input => {
             input.checked = false;
         });
 
-        // Restore zero Spikes on both sides.
+                                             
         ["spikesL0", "spikesR0", "gscClear"].forEach(id => {
             const input = document.getElementById(id);
             if (input) input.checked = true;
         });
 
-        // Automatically select Singles or Doubles.
+                                                   
         const isDouble =
             row.format === "true-double" ||
             row.format === "split-double";
@@ -256,7 +256,7 @@ row.slots.forEach(monIndex => {
 
         if (formatButton) formatButton.click();
 
-        // Apply terrain from the trainer-order document.
+                                                         
         const terrain = row.field && row.field.terrain;
 
         if (terrain) {
@@ -267,9 +267,9 @@ row.slots.forEach(monIndex => {
             if (terrainButton) terrainButton.click();
         }
 
-        // Apply weather from the trainer-order document.
-        // UNC has duplicate weather IDs for older generations,
-        // so explicitly select the Generation 9 controls.
+                                                         
+                                                               
+                                                          
         const weather = (row.field && row.field.weather) || "";
 
         const weatherButton = Array.from(
@@ -290,7 +290,7 @@ row.slots.forEach(monIndex => {
         }
     }
 
-    // Called by Next / Previous Trainer and initial trainer loading.
+                                                                     
     TrainerBox.prototype.selectTrainer = function (id) {
         const validId = Math.min(
             Math.max(Number(id), 1),
@@ -303,8 +303,8 @@ row.slots.forEach(monIndex => {
         applyEncounterField(this, 0);
     };
 
-    // Gauntlets can contain both singles and doubles.
-    // Reapply the appropriate conditions when changing rows.
+                                                      
+                                                             
     TrainerBox.prototype.iconMonClicked = function (monIndex, selection) {
         const trainer = this.props.trainer;
 
@@ -332,19 +332,19 @@ row.slots.forEach(monIndex => {
 })();
 
 
-/*
- * Refrain Opponent Slots
- *
- * Left-click:  AI Slot 1 (upper results)
- * Right-click: AI Slot 2 (lower results)
- */
+  
+                         
+  
+                                         
+                                         
+   
 
 (function () {
     "use strict";
 
     const oldChangeTrainer = TrainerBox.prototype.changeTrainer;
 
-    // Highlight which Pokemon occupies each AI slot.
+                                                     
     const style = document.createElement("style");
 
     style.textContent = `
@@ -388,8 +388,8 @@ row.slots.forEach(monIndex => {
         const current = box.refrainOpponentSlots;
         if (!current) return;
 
-        // Keep UNC's original sprite elements in the DOM.
-        // Put every Pokemon in row 1 initially.
+                                                          
+                                                
         box.idToNode.forEach(img => {
             if (img) box.field_row1.append(img);
         });
@@ -400,14 +400,14 @@ row.slots.forEach(monIndex => {
             ? null
             : box.idToNode[current.two];
 
-        // UNC calculates using the first sprite in each row.
+                                                             
         if (slotOne) box.field_row1.prepend(slotOne);
 
         if (current.isDouble && slotTwo) {
             box.field_row2.append(slotTwo);
         }
 
-        // Mark selected slots on the visible trainer sprites.
+                                                              
         const visible = box.panel[0].querySelector(
             ".refrain-gauntlet"
         );
@@ -444,8 +444,8 @@ row.slots.forEach(monIndex => {
 
         let current = box.refrainOpponentSlots;
 
-        // When changing gauntlet battles, start with that
-        // battle's first two Pokemon.
+                                                          
+                                      
         if (!current ||
             current.trainer !== info.trainer ||
             current.rowIndex !== rowIndex) {
@@ -465,7 +465,7 @@ row.slots.forEach(monIndex => {
             current.isDouble &&
             info.ids.length > 1) {
 
-            // RIGHT CLICK: assign AI Slot 2.
+                                             
             if (monIndex === current.one) {
                 current.one = current.two !== null
                     ? current.two
@@ -476,7 +476,7 @@ row.slots.forEach(monIndex => {
 
         } else {
 
-            // LEFT CLICK: assign AI Slot 1.
+                                            
             if (monIndex === current.two) {
                 current.two = current.one;
             }
@@ -484,7 +484,7 @@ row.slots.forEach(monIndex => {
             current.one = monIndex;
         }
 
-        // Never assign one Pokemon to both AI slots.
+                                                     
         if (!current.isDouble) current.two = null;
 
         if (current.one === current.two) {
@@ -495,9 +495,9 @@ row.slots.forEach(monIndex => {
 
         box.refrainOpponentSlots = current;
 
-        // Keep the normal right-side Pokemon editor on Slot 1.
-        // Our existing gauntlet handler also updates field
-        // conditions when this changes the current battle.
+                                                               
+                                                           
+                                                           
         const firstImage = box.idToNode[current.one];
 
         if (firstImage &&
@@ -509,7 +509,7 @@ row.slots.forEach(monIndex => {
             );
         }
 
-        // Reorder backing sprites after the panel updates.
+                                                           
         syncSlots(box);
 
         if (typeof calcGateway !== "undefined") {
@@ -517,7 +517,7 @@ row.slots.forEach(monIndex => {
         }
     }
 
-    // Initialize both slots on each newly loaded trainer.
+                                                          
     TrainerBox.prototype.changeTrainer = function () {
         oldChangeTrainer.apply(this, arguments);
 
@@ -543,8 +543,8 @@ row.slots.forEach(monIndex => {
         syncSlots(this);
     };
 
-    // Intercept the existing sprite-click handler so we can
-    // assign a specific slot instead of merely selecting a mon.
+                                                            
+                                                                
     function handleSprite(event, slot) {
         const sprite = event.target.closest &&
             event.target.closest(".refrain-gauntlet-icons img");
@@ -597,9 +597,9 @@ row.slots.forEach(monIndex => {
         true
     );
 
-    // UNC moves all backing sprites into the first row
-    // whenever the battle format changes. Restore the
-    // custom assignments immediately afterward.
+                                                       
+                                                      
+                                                
     $("#singles-format, #doubles-format").on(
         "click.refrainSlots",
         function () {
@@ -614,15 +614,15 @@ row.slots.forEach(monIndex => {
     console.info("Refrain opponent slot controls loaded");
 })();
 
-/*
- * Pokemon Refrain - Player slots and Team/Box controls (v2)
- *
- * - Team is storage, not the active-calculation slot list.
- * - Next/Previous returns all Team sprites to Box and clears both selections.
- * - Singles: left click = yellow calculation slot; right click = Team/Box toggle.
- * - Doubles: left click = yellow slot 1; right click = blue slot 2.
- * - Keep the existing paired Doubles damage calculation override.
- */
+  
+                                                            
+  
+                                                           
+                                                                              
+                                                                                  
+                                                                    
+                                                                  
+   
 (function () {
     "use strict";
 
@@ -643,7 +643,7 @@ row.slots.forEach(monIndex => {
             gap: 4px;
             min-height: 40px;
         }
-        /* The actual Team storage area is row1; row2 is unused. */
+                                                                   
         .player-type-box .box-poke.row2 {
             display: none !important;
         }
@@ -655,8 +655,8 @@ row.slots.forEach(monIndex => {
     }
 
     function getPlayerSlots(box) {
-        // An EXPLICIT {one:null,two:null} represents a cleared selection.
-        // It must NOT reinitialize from P1.select after Next/Previous.
+                                                                          
+                                                                       
         if (!box.refrainPlayerSlots) {
             const active = box.idToNode.findIndex(
                 img => img && img.dataset.id === P1.select
@@ -681,8 +681,8 @@ row.slots.forEach(monIndex => {
     }
 
     function consolidateTeam(box) {
-        // Older versions kept the second active player in a hidden row.
-        // Bring those sprites back into the unrestricted Team container.
+                                                                        
+                                                                         
         box.field_row2.children("img[data-id]").appendTo(box.field_row1);
     }
 
@@ -704,7 +704,7 @@ row.slots.forEach(monIndex => {
             first.classList.add("refrain-player-slot-one");
             first.title = "Player Slot 1 - Left Click";
         }
-        // No blue highlight at all in Singles.
+                                               
         if (isDoubleBattle() && second) {
             second.classList.add("refrain-player-slot-two");
             second.title = "Player Slot 2 - Right Click";
@@ -718,13 +718,13 @@ row.slots.forEach(monIndex => {
         const mainBox = box.mainBox[0];
         if (!teamDropzone || !mainBox) return;
 
-        // Right-click anywhere in Team -> Box; right-click any Box -> Team.
+                                                                            
         if (teamDropzone.contains(image)) {
             mainBox.appendChild(image);
         } else {
             team.appendChild(image);
         }
-        // Storage changes never change the calculation slot assignments.
+                                                                         
         updatePlayerDisplay(box);
     }
 
@@ -743,7 +743,7 @@ row.slots.forEach(monIndex => {
 
         const slots = getPlayerSlots(box);
         if (slotNumber === 1) {
-            // If this was Slot 2, swap instead of selecting the same mon twice.
+                                                                                
             if (monIndex === slots.two) slots.two = slots.one;
             slots.one = monIndex;
         } else {
@@ -758,7 +758,7 @@ row.slots.forEach(monIndex => {
 
         updatePlayerDisplay(box);
         if (slotNumber === 1) {
-            // Only Slot 1 drives the single player editor.
+                                                           
             if (P1.select !== image.dataset.id) {
                 box.iconMonClicked(monIndex, image.dataset.id);
             } else {
@@ -778,8 +778,8 @@ row.slots.forEach(monIndex => {
         const teamDropzone = team && team.closest(".dropzone");
         const mainBox = box.mainBox[0];
         if (teamDropzone && mainBox) {
-            // Include any sprite accidentally dropped directly into the
-            // Team dropzone rather than into the underlying .row1 element.
+                                                                        
+                                                                           
             Array.from(teamDropzone.querySelectorAll("img[data-id]"))
                 .forEach(img => mainBox.appendChild(img));
         }
@@ -793,8 +793,8 @@ row.slots.forEach(monIndex => {
         });
     }
 
-    // Capture phase is intentional: run BEFORE UNC's Next/Previous handlers.
-    // This also works when the previous trainer ID has already been mutated.
+                                                                             
+                                                                             
     document.addEventListener("click", function (event) {
         if (event.target.closest("#next-trainer, #previous-trainer")) {
             resetPlayerOnTrainerNavigation();
@@ -828,8 +828,8 @@ row.slots.forEach(monIndex => {
         selectPlayerSlot(index, 2);
     }, true);
 
-    // If an older drag handler inserts an image directly into Team's
-    // dropzone, normalize it into the single Team storage row.
+                                                                     
+                                                               
     document.addEventListener("drop", function (event) {
         if (typeof P1 === "undefined" || !P1 || !P1.box) return;
         const box = P1.box;
@@ -841,8 +841,8 @@ row.slots.forEach(monIndex => {
         });
     });
 
-    // Center-format changes, including automatic gauntlet row changes,
-    // should never show a blue player highlight in Singles.
+                                                                       
+                                                            
     $("#singles-format, #doubles-format").on(
         "click.refrainPlayerSlots",
         function () {
@@ -852,15 +852,38 @@ row.slots.forEach(monIndex => {
             updatePlayerDisplay(P1.box);
         }
     );
+                                                                      
+    $(document).on(
+        "change.refrainPlayerSearch",
+        "input.player-selector",
+        function () {
+            if (!P1 || !P1.box) return;
 
-    /* Keep the previously implemented paired doubles calculations. */
+            const box = P1.box;
+            const slots = getPlayerSlots(box);
+
+            const index = box.idToNode.findIndex(
+                img => img && img.dataset.id === P1.select
+            );
+
+            slots.one = index >= 0 ? index : null;
+
+            if (slots.one !== null && slots.one === slots.two)
+                slots.two = null;
+
+            updatePlayerDisplay(box);
+            calcGateway.calcTrigger();
+        }
+    );
+                                                                      
     const originalPrepareDouble = CalcGateway.prototype.prepareDouble;
 
     CalcGateway.prototype.prepareDouble = function (...args) {
         const player = P1.box.refrainPlayerSlots;
         const opponent = P2.box.refrainOpponentSlots;
 
-        if (!player || !opponent ||
+                                                                            
+        if (!P1.isBoxSelection || !player || !opponent ||
             player.one === null || player.two === null ||
             opponent.one === null || opponent.two === null ||
             !$("#doubles-format").prop("checked") ||
@@ -878,54 +901,32 @@ row.slots.forEach(monIndex => {
             return originalPrepareDouble.apply(this, args);
         }
 
-        const previousPlayer = P1.select;
-        const previousOpponent = P2.select;
-        const controls = Array.from(document.querySelectorAll(
-            "fieldset.field-info input[type='checkbox'], " +
-            "fieldset.field-info input[type='radio']"
-        ));
-        const checked = controls.map(input => input.checked);
+        const player1 = this.pokemonForSelection(P1, playerNodes[0].dataset.id);
+        const player2 = this.pokemonForSelection(P1, playerNodes[1].dataset.id);
+        const ai1 = this.pokemonForSelection(P2, opponentNodes[0].dataset.id);
+        const ai2 = this.pokemonForSelection(P2, opponentNodes[1].dataset.id);
 
-        function restoreField() {
-            controls.forEach((input, i) => { input.checked = checked[i]; });
-        }
+        const firstResult = this.performCalculations(player1, ai1, ai2)[0];
+        const secondResult = this.performCalculations(player2, ai2, ai1)[0];
 
-        try {
-            function makePokemon(panel, image) {
-                panel.select = image.dataset.id;
-                restoreField();
-                return panel.createPokemon();
-            }
-
-            const player1 = makePokemon(P1, playerNodes[0]);
-            const player2 = makePokemon(P1, playerNodes[1]);
-            const ai1 = makePokemon(P2, opponentNodes[0]);
-            const ai2 = makePokemon(P2, opponentNodes[1]);
-            restoreField();
-
-            this.display.display(this.performCalculations(player1, ai1, ai2)[0]);
-            this.display2.display(this.performCalculations(player2, ai2, ai1)[0]);
-        } finally {
-            P1.select = previousPlayer;
-            P2.select = previousOpponent;
-            restoreField();
-        }
+        this.display.display(firstResult);
+        this.display2.display(secondResult);
     };
 
     window.REFRAIN_PLAYER_SLOTS_VERSION = "2.0";
     console.info("Refrain player slot/team navigation controls v2.0 loaded");
 })();
 
-/* BEGIN REFRAIN INVENTORY SINGLE-PASTE V1.3 */
-/*
- * Refrain inventory single-paste integration v1.3
- * Injected at the END of src/refrain/cs_after_load.js; never overwrite existing
- * doubles / gauntlet / trainer handlers.
- *
- * One paste into UNC's EXISTING Pokemon import-zone and click its EXISTING
- * Import button. The Lua exporter appends ===REFRAIN_ITEMS_V1=== metadata.
- * This handler strips the metadata BEFORE UNC's existing addSets() sees it.
- */
+                                               
+  
+                                                  
+                                                                                
+                                         
+  
+                                                                           
+                                                                           
+                                                                            
+   
 (function () {
     "use strict";
 
@@ -953,7 +954,7 @@ row.slots.forEach(monIndex => {
         const start = lines.findIndex(line => line.trim() === START);
         const end = lines.findIndex(line => line.trim() === END);
         if (start < 0 && end < 0) {
-            // Plain Showdown imports continue to work without any changes.
+                                                                           
             return null;
         }
         if (start < 0 || end <= start || lines.findIndex((s, i) => i > start && s.trim() === START) !== -1 ||
@@ -1012,7 +1013,7 @@ row.slots.forEach(monIndex => {
     function displayName(name, select) {
         if (!select || !select.options) return null;
         const target = normalizedName(name);
-        // Prefer the actual option value, not the text/icon's source name.
+                                                                           
         for (const option of select.options) {
             if (normalizedName(option.value) === target || normalizedName(option.textContent) === target) {
                 return {value: option.value, text: option.textContent};
@@ -1093,7 +1094,7 @@ row.slots.forEach(monIndex => {
                 if (option) {
                     img.tabIndex = 0;
                     const equip = () => {
-                        // This is a calculator choice only; never decrement snapshot counts.
+                                                                                             
                         if (typeof $ === "function") $(select).val(option.value).trigger("change");
                         else { select.value = option.value; select.dispatchEvent(new Event("change", {bubbles:true})); }
                         if (typeof saveTrigger === "function") saveTrigger({originalEvent:{isTrusted:true}});
@@ -1130,8 +1131,8 @@ row.slots.forEach(monIndex => {
         }
     }
 
-    // Don't affect the original UNC bag until the user imports a combined
-    // Refrain export. Keep its function signature/public name unchanged.
+                                                                          
+                                                                         
     const oldPopulate = (typeof populateItemBox === "function") ? populateItemBox : null;
     if (!oldPopulate) {
         console.error("Refrain inventory: populateItemBox() not found; verify UNC script order.");
@@ -1144,7 +1145,7 @@ row.slots.forEach(monIndex => {
 
     function apply(records) {
         if (!records.every(validateRecord) || records.length > 1000) throw new Error("Invalid inventory data");
-        // A complete new export is authoritative. Do not merge stale items.
+                                                                            
         const next = {version: 1, records: records};
         localStorage.setItem(STORE, JSON.stringify(next));
         currentInventory = records;
@@ -1168,8 +1169,8 @@ row.slots.forEach(monIndex => {
             return;
         }
         if (parsed === null) return;
-        // Capture phase runs BEFORE the existing jQuery click handler, so
-        // addSets() receives ONLY its normal Pokemon Showdown format.
+                                                                          
+                                                                      
         try {
             apply(parsed.records);
             textarea.value = parsed.pokemon;
@@ -1181,14 +1182,14 @@ row.slots.forEach(monIndex => {
         }
     }, true);
 
-    // Public diagnostic, optional; players never need to type commands.
+                                                                        
     window.RefrainInventorySync = {
         parse: parseCombinedExport,
         count: () => currentInventory === null ? null : currentInventory.length,
-        /* REFRAIN V1.5 INVENTORY API */
+                                        
         clear: () => {
-            // Persist an EMPTY snapshot, not a missing snapshot: the original
-            // UNC bag catalog must not reappear after reloading the calculator.
+                                                                              
+                                                                                
             const empty = [];
             localStorage.setItem(STORE, JSON.stringify({version: 1, records: empty}));
             currentInventory = empty;
@@ -1198,14 +1199,14 @@ row.slots.forEach(monIndex => {
     };
     console.info("Refrain inventory single-paste sync v1.3 loaded");
 })();
-/* END REFRAIN INVENTORY SINGLE-PASTE V1.3 */
+                                             
 
-/* BEGIN REFRAIN IMPORT CLEAR V1.4 */
-/* Refrain: clear the existing Import/Export textarea after Import.
- * Loaded from cs_after_load.js; uses the bubbling phase so UNC's existing
- * Import handler runs first and v1.3 inventory parsing runs in capture first.
- * No effect on the separate item bag, trainer navigation, or doubles state.
- */
+                                     
+                                                                   
+                                                                          
+                                                                              
+                                                                            
+   
 (function () {
     "use strict";
     if (window.REFRAIN_IMPORT_CLEAR_VERSION) return;
@@ -1218,9 +1219,9 @@ row.slots.forEach(monIndex => {
             : null;
         if (!button || event.defaultPrevented) return;
 
-        // The default UNC importer has already read the textarea at this point.
+                                                                                
         const textarea = document.getElementById("import-zone");
         if (textarea) textarea.value = "";
     }, false);
 })();
-/* END REFRAIN IMPORT CLEAR V1.4 */
+                                   

@@ -4,14 +4,14 @@ function getSrcImgPokemon(pokeName) {
 		return;
 	}
 
-	// General exceptions
+	                     
 	if (pokeName == "Zygarde-10%") {
 		pokeName = "Zygarde-10%25";
 	} else if (pokeName == "Aegislash-Shield") {
 		pokeName = "Aegislash";
 	}
 
-	// Custom Refrain sprites
+	                         
 	if (pokeName === "Scrafty-Mega") {
 		return "./sprites/Scrafty-Mega.png";
 	}
@@ -50,7 +50,7 @@ function getSelectOptions(arr, sort, defaultOption) {
 function getSetOptions() {
 	var setOptions = [];
 	if (!document.getElementById('pokemons-only').checked) {
-		//the zero trainer is off
+		                         
 		for (var i = 0; i < setdex.length; i++) {
 			var trainer = setdex[i];
 			if (!trainer.mons && i != 0) {
@@ -73,7 +73,7 @@ function getSetOptions() {
 					}
 					setOptions.push({
 						text: mon.species + " : " + trainer.trn,
-						id: mon.species + ";" + trainer.trn + ";" + j, /*without id it doesn't get selectable*/
+						id: mon.species + ";" + trainer.trn + ";" + j,                                         
 						isMon: true,
 					});
 				}
@@ -94,31 +94,57 @@ function getSetOptions() {
 	return setOptions;
 }
 function getPlayerOptions() {
-	var setOptions = [];
-	if (!document.getElementById('pl-pokemons-only').checked) {
-		if (!setdex[0].mons) {
-		} else {
-			for (var i = 0, iLen = setdex[0].mons.length; i < iLen; i++) {
-				var pokemon = setdex[0].mons[i];
-				setOptions.push({
-					text: pokemon.species + " : Player",
-					id: pokemon.species + ";Player;" + i
-				});
-			}
-		}
-	}
-	if (!document.getElementById('pl-trainer-only').checked || setdex[0].mons.length == 0) {
-		var pokeNames = Object.keys(pokedex);
-		pokeNames.sort();
-		for (var i = 0, iLen = pokeNames.length; i < iLen; i++) {
-			var pokeName = pokeNames[i];
-			setOptions.push({
-				text: pokeName,
-				id: pokeName
-			});
-		}
-	}
-	return setOptions;
+    const options = [];
+    const speciesOnly = document.getElementById('pl-pokemons-only').checked;
+    const setsOnly = document.getElementById('pl-trainer-only').checked;
+    const playerMons = setdex[0].mons || [];
+
+    if (!speciesOnly) {
+        playerMons.forEach((mon, i) => {
+            if (!mon || !pokedex[mon.species]) return;
+            options.push({
+                text: mon.species + " : Player",
+                id: mon.species + ";Player;" + i
+            });
+        });
+    }
+
+    if (!setsOnly || speciesOnly) {
+        Object.keys(pokedex).sort().forEach(species => {
+            options.push({text: species, id: species});
+        });
+    }
+
+    if (!speciesOnly) {
+        for (let i = 1; i < setdex.length; i++) {
+            const trainer = setdex[i];
+            if (!trainer) continue;
+            (trainer.mons || []).forEach((mon, j) => {
+                if (!mon || !pokedex[mon.species]) return;
+                options.push({
+                    text: mon.species + " : " + trainer.trn + " (Lv. " + mon.level + ")",
+                    id: mon.species + ";Trainer:" + i + ";" + j
+                });
+            });
+        }
+    }
+
+    if (!options.length) {
+        Object.keys(pokedex).sort().forEach(species => {
+            options.push({text: species, id: species});
+        });
+    }
+    return options;
+}
+
+function searchPlayerOptions(term) {
+    const words = text => String(text || "").toUpperCase()
+        .replace(/[^A-Z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);
+    const terms = words(term);
+    return getPlayerOptions().filter(option => {
+        const tokens = words(option.text);
+        return terms.every(term => tokens.some(token => token.startsWith(term)));
+    });
 }
 
 function legacyStatToStat(st) {
@@ -171,15 +197,15 @@ if (!Array.prototype.indexOf) {
 
 
 function displayDamageHits(damage) {
-	// Fixed Damage
+	               
 	if (typeof damage === 'number') return damage;
-	// Standard Damage
+	                  
 	if (damage.length > 2) return damage.join(', ');
-	// Fixed Parental Bond Damage
+	                             
 	if (typeof damage[0] === 'number' && typeof damage[1] === 'number') {
 		return '1st Hit: ' + damage[0] + '; 2nd Hit: ' + damage[1];
 	}
-	// Parental Bond Damage
+	                       
 	return '1st Hit: ' + damage[0].join(', ') + '; 2nd Hit: ' + damage[1].join(', ');
 }
 
@@ -202,12 +228,12 @@ function statToLegacyStat(stat) {
 
 
 function fuzeAllTrainers() {
-	//prevent spamming the img request
+	                                  
 	window.getSrcImgPokemon = function(){
 		return ""
 	}
 	var t0 = performance.now()
-	// then fuze progressively all trainer
+	                                      
 	for (var i = 1; i < setdex.length; i++) {
 		try{
 			fuzeTrainer(i)
@@ -258,10 +284,10 @@ function fuzeTrainer(i) {
 		}
 }
 
-// IT also corrects wrongs stuff
+                                
 class DiscreteFuze{
 	constructor(){
-		// list all bad named fields
+		                            
 		this.species = [] 
 		this.items = []
 		this.moves = []
@@ -331,14 +357,14 @@ class DiscreteFuze{
 		if (!log) log = this.unnamed
 		if (list.constructor.name === 'Object'){
 			if (list[item] === undefined) {
-				//log
+				     
 				if(!log.includes(item)){
 					log.push(item)
 				}
 			}
 		} else if (list.constructor.name === 'Array'){
 			if (!list.includes(item)) {
-				//log
+				     
 				if(!log.includes(item)){
 					log.push(item)
 				}
@@ -373,7 +399,7 @@ class DiscreteFuze{
 	}
 	startTrainer(){
 		var t0 = performance.now()
-		// then fuze progressively all trainer
+		                                      
 		for (var i = 1; i < setdex.length; i++) {
 			try{
 				this.fuzzTrainer(setdex[i])
@@ -432,7 +458,7 @@ function reorder(){
 		}
 	}
 	setdex = newOrder.concat(newSet)
-	//setdex = newOrder.concat(setdex)
+	                                  
 	console.log("Missed:",missed.length,' ', missed)
 	console.log('Hit :', newOrder.length,' ', newOrder)
 	console.log('not in list: ', newSet.length)

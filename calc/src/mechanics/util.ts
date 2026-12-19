@@ -99,8 +99,8 @@ export function getFinalSpeed(gen: Generation, pokemon: Pokemon, field: Field, s
 	}
 
   if (side.isTailwind) speedMods.push(8192);
-  // Pledge swamp would get applied here when implemented
-  // speedMods.push(1024);
+                                                         
+                          
 
   if ((pokemon.hasAbility('Unburden') && pokemon.abilityOn) ||
       (pokemon.hasAbility('Chlorophyll') && weather.includes('Sun')) ||
@@ -210,7 +210,7 @@ export function checkWonderRoom(pokemon: Pokemon, wonderRoomActive?: boolean) {
 export function checkIntimidate(gen: Generation, source: Pokemon, target: Pokemon) {
   const blocked =
     target.hasAbility('Clear Body', 'White Smoke', 'Hyper Cutter', 'Full Metal Body') ||
-    // More abilities now block Intimidate in Gen 8+ (DaWoblefet, Cloudy Mistral)
+                                                                                 
     (gen.num >= 8 && target.hasAbility('Inner Focus', 'Own Tempo', 'Oblivious', 'Scrappy')) ||
     target.hasItem('Clear Amulet');
   if (source.hasAbility('Intimidate') && source.abilityOn && !blocked) {
@@ -231,7 +231,7 @@ export function checkDownload(source: Pokemon, target: Pokemon, wonderRoomActive
   if (source.hasAbility('Download')) {
     let def = target.stats.def;
     let spd = target.stats.spd;
-    // We swap the defense stats again here since Download ignores Wonder Room
+                                                                              
     if (wonderRoomActive) [def, spd] = [spd, def];
     if (spd <= def) {
       source.boosts.spa = Math.min(6, source.boosts.spa + 1);
@@ -279,7 +279,7 @@ export function checkSeedBoost(pokemon: Pokemon, field: Field) {
   }
 }
 
-// NOTE: We only need to handle guaranteed, damage-relevant boosts here for multi-hit accuracy
+                                                                                              
 export function checkMultihitBoost(
   gen: Generation,
   attacker: Pokemon,
@@ -289,10 +289,10 @@ export function checkMultihitBoost(
   desc: RawDesc,
   usedWhiteHerb = false
 ) {
-  // NOTE: attacker.ability must be Parental Bond for these moves to be multi-hit
+                                                                                 
   if (move.named('Gyro Ball', 'Electro Ball') && defender.hasAbility('Gooey', 'Tangling Hair')) {
-    // Gyro Ball (etc) makes contact into Gooey (etc) whenever its inflicting multiple hits because
-    // this can only happen if the attacker ability is Parental Bond (and thus can't be Long Reach)
+                                                                                                   
+                                                                                                   
     if (attacker.hasItem('White Herb') && !usedWhiteHerb) {
       desc.attackerItem = attacker.item;
       usedWhiteHerb = true;
@@ -301,8 +301,8 @@ export function checkMultihitBoost(
       attacker.stats.spe = getFinalSpeed(gen, attacker, field, field.attackerSide);
       desc.defenderAbility = defender.ability;
     }
-    // BUG: Technically Sitrus/Figy Berry + Unburden can also affect the defender's speed, but
-    // this goes far beyond what we care to implement (especially once Gluttony is considered) now
+                                                                                              
+                                                                                                  
   } else if (move.named('Power-Up Punch')) {
     attacker.boosts.atk = Math.min(attacker.boosts.atk + 1, 6);
     attacker.stats.atk = getModifiedStat(attacker.rawStats.atk, attacker.boosts.atk, gen);
@@ -338,7 +338,7 @@ export function checkMultihitBoost(
     if (attacker.hasAbility('Unaware')) {
       desc.attackerAbility = attacker.ability;
     } else {
-      // No move with dropsStats has fancy logic regarding category here
+                                                                        
       const stat = move.category === 'Special' ? 'spa' : 'atk';
 
       let boosts = attacker.boosts[stat];
@@ -384,25 +384,25 @@ export function getBaseDamage(level: number, basePower: number, attack: number, 
   );
 }
 
-/**
- * Get which stat will be boosted by Quark Drive or Protosynthesis
- * In the case that `pokemon.boostedStat` is set, it will always return that stat
- * In the case that two stats have equal value, stat choices will be prioritized
- * in the following order:
- * Attack, Defense, Special Attack, Special Defense, and Speed
- *
- * @param modifiedStats
- * @returns
- */
+   
+                                                                  
+                                                                                 
+                                                                                
+                          
+                                                              
+  
+                       
+           
+   
 export function getQPBoostedStat(
   pokemon: Pokemon,
   gen?: Generation
 ): StatID {
-  if (pokemon.boostedStat) return pokemon.boostedStat; // override.
+  if (pokemon.boostedStat) return pokemon.boostedStat;             
   let bestStat: StatID = 'atk';
   for (const stat of ['def', 'spa', 'spd', 'spe'] as StatID[]) {
     if (
-      // proto/quark ignore boosts when considering their boost
+                                                               
       getModifiedStat(pokemon.rawStats[stat], pokemon.boosts[stat], gen) >
       getModifiedStat(pokemon.rawStats[bestStat], pokemon.boosts[bestStat], gen)
     ) {
@@ -422,8 +422,8 @@ export function getFinalDamage(
   protect?: boolean
 ) {
   let damageAmount = Math.floor(OF32(baseAmount * (85 + i)) / 100);
-  // If the stabMod would not accomplish anything we avoid applying it because it could cause
-  // us to calculate damage overflow incorrectly (DaWoblefet)
+                                                                                             
+                                                             
   if (stabMod !== 4096) damageAmount = OF32(damageAmount * stabMod) / 4096;
   damageAmount = Math.floor(OF32(pokeRound(damageAmount) * effectiveness));
 
@@ -432,21 +432,21 @@ export function getFinalDamage(
   return OF16(pokeRound(Math.max(1, OF32(damageAmount * finalMod) / 4096)));
 }
 
-/**
- * Determines which move category Shell Side Arm should behave as.
- *
- * A simplified formula can be used here compared to what the research
- * suggests as we do not want to implement the random tiebreak element of
- * move - instead we simply default to 'Special' and allow the user to override
- * this by manually adjusting the move's category.
- *
- * See also:
- * {@link https://github.com/smogon/pokemon-showdown/commit/65d2bb5d}
- *
- * @param source Attacking pokemon (after stat modifications)
- * @param target Target pokemon (after stat modifications)
- * @returns 'Physical' | 'Special'
- */
+   
+                                                                  
+  
+                                                                      
+                                                                         
+                                                                               
+                                                  
+  
+            
+                                                                     
+  
+                                                             
+                                                          
+                                  
+   
 export function getShellSideArmCategory(source: Pokemon, target: Pokemon): MoveCategory {
   const physicalDamage = source.stats.atk / target.stats.def;
   const specialDamage = source.stats.spa / target.stats.spd;
@@ -466,7 +466,7 @@ export function countBoosts(gen: Generation, boosts: StatsTable) {
     : ['atk', 'def', 'spa', 'spd', 'spe'];
 
   for (const stat of STATS) {
-    // Only positive boosts are counted
+                                       
     const boost = boosts[stat];
     if (boost && boost > 0) sum += boost;
   }
@@ -498,17 +498,17 @@ export function handleFixedDamageMoves(attacker: Pokemon, move: Move) {
   }
   return 0;
 }
-// Game Freak rounds DOWN on .5
+                               
 export function pokeRound(num: number) {
   return num % 1 > 0.5 ? Math.ceil(num) : Math.floor(num);
 }
 
-// 16-bit Overflow
+                  
 export function OF16(n: number) {
   return n > 65535 ? n % 65536 : n;
 }
 
-// 32-bit Overflow
+                  
 export function OF32(n: number) {
   return n > 4294967295 ? n % 4294967296 : n;
 }

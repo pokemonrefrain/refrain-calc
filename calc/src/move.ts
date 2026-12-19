@@ -56,7 +56,7 @@ export class Move implements State.Move {
     let data: I.Move = extend(true, {name}, gen.moves.get(toID(name)), options.overrides);
 
     this.hits = 1;
-    // If isZMove but there isn't a corresponding z-move, use the original move
+                                                                               
     if (options.useMax && data.maxMove) {
       const maxMoveName: string = getMaxMoveName(
         data.type,
@@ -69,8 +69,8 @@ export class Move implements State.Move {
         if (['G-Max Drum Solo', 'G-Max Fire Ball', 'G-Max Hydrosnipe'].includes(maxMoveName)) {
           return 160;
         }
-        // TODO: checking basePower === 10 is fragile (what if the maxMove's basePower is
-        // overridden?) and also fails for Max Flare, which is strangely 100 BP in the game data
+                                                                                         
+                                                                                                
         if (maxMove!.basePower === 10 || maxMoveName === 'Max Flare') {
           return data.maxMove!.basePower;
         }
@@ -114,7 +114,7 @@ export class Move implements State.Move {
     this.species = options.species;
 
     this.bp = data.basePower;
-    // These moves have a type, but the damage they deal is typeless so we override it
+                                                                                      
     const typelessDamage =
       (gen.num >= 2 && data.id === 'struggle') ||
       (gen.num <= 4 && ['futuresight', 'doomdesire'].includes(data.id));
@@ -128,19 +128,19 @@ export class Move implements State.Move {
     }
     this.timesUsed = (this.dropsStats && options.timesUsed) || 1;
     this.secondaries = data.secondaries;
-    // For the purposes of the damage formula only 'allAdjacent' and 'allAdjacentFoes' matter, so we
-    // simply default to 'any' for the others even though they may not actually be 'any'-target
+                                                                                                    
+                                                                                               
     this.target = data.target || 'any';
     this.recoil = data.recoil;
     this.hasCrashDamage = !!data.hasCrashDamage;
     this.mindBlownRecoil = !!data.mindBlownRecoil;
     this.struggleRecoil = !!data.struggleRecoil;
     this.isCrit = !!options.isCrit || !!data.willCrit ||
-      // These don't *always* crit (255/256 chance), but for the purposes of the calc they do
+                                                                                             
       gen.num === 1 && ['crabhammer', 'razorleaf', 'slash', 'karate chop'].includes(data.id);
     this.drain = data.drain;
     this.flags = data.flags;
-    // The calc doesn't currently care about negative priority moves so we simply default to 0
+                                                                                              
     this.priority = data.priority || 0;
 
     this.ignoreDefensive = !!data.ignoreDefensive;
@@ -153,7 +153,7 @@ export class Move implements State.Move {
     this.isMax = !!data.isMax;
 
     if (!this.bp) {
-      // Assume max happiness for these moves because the calc doesn't support happiness
+                                                                                        
       if (['return', 'frustration', 'pikapapow', 'veeveevolley'].includes(data.id)) {
         this.bp = 102;
       }

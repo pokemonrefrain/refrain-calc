@@ -21,7 +21,7 @@ LABEL = re.compile(r"^===\s*(TRAINER_[A-Z0-9_]+)\s*===\s*$", re.MULTILINE)
 
 
 def strip_c_comments(text: str) -> str:
-    # Competitive trainer syntax uses /*...*/ comments, including within sections.
+                                                                                  
     return re.sub(r"/\*.*?\*/", "", text, flags=re.S)
 
 
@@ -48,7 +48,7 @@ def parse_mon(section: str, trainer_id: str, warnings: list[str]) -> dict:
     lines = [x.strip() for x in section.splitlines() if x.strip()]
     if not lines:
         raise ValueError(f"Empty Pokémon in {trainer_id}")
-    # A trailing (M)/(F) is gender, not a Showdown nickname. Strip it first.
+                                                                            
     species_part, sep, item_part = lines[0].partition(' @ ')
     gender_match = re.search(r' \(([MFN])\)$', species_part)
     gender = gender_match.group(1) if gender_match else None
@@ -57,7 +57,7 @@ def parse_mon(section: str, trainer_id: str, warnings: list[str]) -> dict:
     nick_match = re.fullmatch(r'(.+?) \(([^()]+)\)', species_part)
     species = nick_match.group(2) if nick_match else species_part
     species = title_enum(species, 'SPECIES_')
-    # Showdown/UNC use the name "Lycanroc" for the Midday form, not "Lycanroc-Midday".
+                                                                                      
     species_aliases = {'Lycanroc-Midday':'Lycanroc', 'Lycanroc-Day':'Lycanroc'}
     if species in species_aliases:
         warnings.append(f"{trainer_id}: {species} mapped to UNC form {species_aliases[species]} (verify sprite/abilities)")
@@ -79,7 +79,7 @@ def parse_mon(section: str, trainer_id: str, warnings: list[str]) -> dict:
     for line in lines[1:]:
         if line.startswith('- '):
             move=title_enum(line[2:],'MOVE_')
-            # Canonical calculator spellings. Leave every other move name as written.
+                                                                                     
             move_aliases = {'U-Turn':'U-turn', 'U-turn':'U-turn', 'Will O Wisp':'Will-O-Wisp',
                             'Will-O-Wisp':'Will-O-Wisp', 'Soft Boiled':'Soft-Boiled',
                             'Self Destruct':'Self-Destruct', 'Double Edge':'Double-Edge',
@@ -96,15 +96,15 @@ def parse_mon(section: str, trainer_id: str, warnings: list[str]) -> dict:
             elif key=='tera type':mon['teraType']=title_enum(value,'TYPE_')
             elif key=='happiness':mon['happiness']=int(value)
             elif key in ('ball','dynamax level','gigantamax'):
-                # Out of scope for UNC damage, but keep raw as descriptive metadata.
+                                                                                    
                 mon.setdefault('sourceNotes',{})[key]=value
             else:
                 warnings.append(f"{trainer_id}/{species}: Unhandled Pokémon field {key}: {value}")
         else:
             warnings.append(f"{trainer_id}/{species}: Unrecognized line: {line}")
-    # Pokemon Refrain: resolve untyped Hidden Power from the Pokemon's IVs.
-    # UNC's generic Hidden Power path can abort panel updates; Showdown's
-    # type-qualified move names work reliably and preserve the correct typing.
+                                                                           
+                                                                         
+                                                                              
     if 'Hidden Power' in mon['moves']:
         hp_types = ('Fighting', 'Flying', 'Poison', 'Ground', 'Rock', 'Bug',
                     'Ghost', 'Steel', 'Fire', 'Water', 'Grass', 'Electric',
@@ -144,7 +144,7 @@ def make_trainer_name(trainer_id: str, h: dict, display_name: str | None) -> str
     cl=h.get('class','Pkmn Trainer').strip()
     name=h.get('name','').strip()
     if not name:raise ValueError(f'{trainer_id}: blank Name: field')
-    # The game's Class/Name fields are authoritative. Do not use suffixes in TRAINER_*.
+                                                                                       
     if cl.lower().endswith(name.lower()):return cl
     return f"{cl} {name.title()}"
 

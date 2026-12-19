@@ -178,7 +178,7 @@ export const Stats = new (class {
     };
     const stats = {hp: 31, atk: 31, def: 31, spe: 31, spa: 31, spd: 31};
     if (gen.num <= 2) {
-      // Gen 2 specific Hidden Power check. IVs are still treated 0-31 so we get them 0-15
+                                                                                          
       const atkDV = tr(ivs.atk / 2);
       const defDV = tr(ivs.def / 2);
       const speDV = tr(ivs.spe / 2);
@@ -194,7 +194,7 @@ export const Stats = new (class {
         ),
       };
     } else {
-      // Hidden Power check for Gen 3 onwards
+                                             
       let hpTypeX = 0;
       let hpPowerX = 0;
       let i = 1;
@@ -205,7 +205,7 @@ export const Stats = new (class {
       }
       return {
         type: HP_TYPES[tr(hpTypeX * 15 / 63)] as TypeName,
-        // After Gen 6, Hidden Power is always 60 base power
+                                                            
         power: (gen.num && gen.num < 6) ? tr(hpPowerX * 40 / 63) + 30 : 60,
       };
     }

@@ -66,7 +66,7 @@ function createField() {
 	var isBattery = [$("#batteryL").prop("checked"), $("#batteryR").prop("checked")];
 	var isPowerSpot = [$("#powerSpotL").prop("checked"), $("#powerSpotR").prop("checked")];
 	var isDefenseCurl = [$("#defCurlL").prop("checked"), $("#defCurlR").prop("checked")];
-	// TODO: support switching in as well!
+	                                      
 	var isSwitchingOut = [$("#switchingL").prop("checked"), $("#switchingR").prop("checked")];
 
 	var createSide = function (i) {
@@ -150,9 +150,9 @@ $('#singles-format, #doubles-format').click( function() {
 	} else {
 		document.getElementById("monDouble").setAttribute("hidden", true);
 	}
-	// set all pokemons that were left in the bottom, replace them onto the top
+	                                                                           
 	P2.box.reboxToMain()
-	//toggle all doubles element to show
+	                                    
 	var divs = document.getElementsByClassName("for-doubles");
 	for (const div of divs) {
 		if (double && !+localStorage.getItem("doubleLegacy")){

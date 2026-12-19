@@ -1,11 +1,11 @@
 class Panel{
     constructor(panel){
         this.panel = panel
-        // Title selection
+                          
         this.field_select = this.panel.find('input.selector.select2-offscreen')
         this.field_selectTitle = this.panel.find('.selector .select2-chosen')
         this.field_pokeImg = this.panel.find('legend img')
-        // Head props
+                     
         this.trainerID = -1
         this.lastTrainerID = -1;
         this.pokemon = {}
@@ -16,9 +16,9 @@ class Panel{
         this.field_tera_on = this.panel.find('.teraToggle')
         this.field_gender = this.panel.find('.gender')
         this.field_level = this.panel.find('.level')
-        // Stats
+                
         this.stats = new PanelStats(this.panel, this)
-        // Propreties
+                     
         this.field_nature = this.panel.find('.nature')
         this.field_ability = this.panel.find('.ability')
         this.field_abilityOn = this.panel.find('.abilityToggle')
@@ -26,22 +26,22 @@ class Panel{
         this.field_item = this.panel.find('.item')
         this.field_status = this.panel.find('.status')
         this.field_toxicCounter = this.panel.find('.toxic-counter')
-        // Health => panel_stats.js
-        // Moves => panel_move.js
+                                   
+                                 
         this.moves = [  
             new panelMove(this, this.panel.find('.move1')),
             new panelMove(this, this.panel.find('.move2')),
             new panelMove(this, this.panel.find('.move3')),
             new panelMove(this, this.panel.find('.move4')) 
         ]
-        // Misc
+               
         this.abiForme = [];
         this.box = this.fetchBox()
-        // Setups the event listeners
+                                     
         this.setup()
     }
-    // #region salades de getter & setters
-    // Type
+                                          
+           
     get select(){return this.field_select.val()}
     set select(val){
         if (this.select === val) return
@@ -67,10 +67,10 @@ class Panel{
         if ( val === "Male") return "M"
         return val === "Female" ? "F" : "N"
     }
-    set gender(val){this.field_gender.val(val || "N")}
+    set gender(val){this.field_gender.val(val === "M" || val === "Male" ? "Male" : val === "F" || val === "Female" ? "Female" : "")}
     get level(){return +this.field_level.val().replace(/\D/g, "")}
     set level(val){this.field_level.val(val)}
-    // Props
+            
     get nature(){return this.field_nature.val()}
     set nature(val){this.field_nature.val(val)}
     get ability(){return this.field_ability.val()}
@@ -88,12 +88,12 @@ class Panel{
     set status(val){this.field_status.val(val)}
     get toxicCounter(){return +this.field_toxicCounter.val()}
     set toxicCounter(val){this.field_toxicCounter.val(val)}
-    // Health
-    // Moves
-    // Misc
+             
+            
+           
     get weightkg(){return this.pokemon.weightkg}
     get heads(){return this.pokemon.heads}
-    // #endregion
+                 
     setup(){
         this.field_select.change(()=>{
             this.setPanel()
@@ -101,6 +101,14 @@ class Panel{
 
         })
         this.field_forme.change(()=>{
+                                                                      
+            if (this instanceof PlayerPanel && !this.isBoxSelection) {
+                const parsed = this.select.split(";");
+                parsed[0] = this.forme;
+                this.select = parsed.join(";");
+                return;
+            }
+
             if (this.trainer){
                 this.trainer.mons[this.pokeID]["abi_"+this.pokemon.species] = this.ability
                 this.trainer.mons[this.pokeID].species = this.forme
@@ -112,7 +120,7 @@ class Panel{
             this.setPanel()
         })
         this.field_level.keyup(()=>{
-            this.level = Math.max(0, Math.min(100, this.level))// apply sanit
+            this.level = Math.max(0, Math.min(100, this.level))              
             this.stats.calcHP();
             this.stats.calcStats()
         })
@@ -160,7 +168,7 @@ class Panel{
     getAbility(){
         const poke = this.pokemon
         if (!poke.ability){
-            return poke.abilities[0] //default
+            return poke.abilities[0]          
         }
         if (poke["abi_"+poke.species]) {
             return poke["abi_"+poke.species]
@@ -184,7 +192,7 @@ class Panel{
     changeAbility(panel, id){
         var ability, ActiveDiv
         if (id < 0) {
-            // ability
+                      
             ability = panel.ability
             ActiveDiv = panel.field_abilityOn
         }
@@ -225,15 +233,15 @@ class Panel{
         }
     }
     abilityThatModifiesStats(){
-        // Wait for Pre boosted stats to be installed
+                                                     
         if (this.hasAbilityActive('Violent Rush')) {
             this.stats.at = Math.floor(this.stats.PBSat * 1.2);
             this.stats.sp = Math.floor(this.stats.PBSsp * 1.5);
-            //modify final speed too
+                                    
         } else {
             this.stats.at = this.stats.PBSat;
             this.stats.sp = this.stats.PBSsp;
-             //modify final speed too
+                                     
         }
 
         if (this.hasAbility('Feline Prowess')) {
@@ -244,11 +252,11 @@ class Panel{
         if (this.hasAbility('Lead Coat')) {
             this.stats.df = Math.floor(this.stats.PBSdf * 1.3);
             this.stats.sp = Math.floor(this.stats.PBSsp * 0.9);
-            //modify final speed too
+                                    
         } else {
             this.stats.df = this.stats.PBSat;
             this.stats.sp = this.stats.PBSsp;
-             //modify final speed too
+                                     
         }
     }
     parseSelector(){
@@ -256,13 +264,13 @@ class Panel{
         this.pokemonName = parsed[0]
         if (parsed.length == 1){
             if (isNaN(+this.pokemonName)){
-                //pokemon name
+                              
                 this.pokemon = structuredClone(pokedex[this.pokemonName])
                 this.pokemon.species = this.pokemonName
-                // i won't change the trainer however
+                                                     
                 return
             } else {
-                //trainer id
+                            
                 this.trainerID = +this.pokemonName
                 this.trainer = setdex[this.trainerID]
                 this.trainerName = this.trainer.trn
@@ -274,7 +282,7 @@ class Panel{
             }
         }
         this.trainerName = parsed[1]
-        // clone this if you don't want bad surprises
+                                                     
         this.pokemon = structuredClone(pokedex[this.pokemonName])
         this.trainerID = +dexset[this.trainerName]
         this.trainer = setdex[this.trainerID]
@@ -287,7 +295,7 @@ class Panel{
         if (!this.pokemon) return
         if(this.hasTrainerChanged()) {
             this.box.changeTrainer()
-            // apply reset of terrain if trainer
+                                                
         }
         const poke = correctCompactedIVEV(this.pokemon)
         this.pokeImg = poke.species
@@ -295,6 +303,9 @@ class Panel{
         this.type1 = poke.types[0]
         this.type2 = poke.types[1]
         this.level = poke.level || 1
+        this.gender = poke.gender || "M"
+        this.tera = poke.teraType || poke.types[0];
+        this.field_tera_on.prop("checked", false);
         
         for (const stat of LEGACY_STATS[gen]) {
             this.stats[stat + "Base"] = poke.bs[stat]
@@ -308,7 +319,7 @@ class Panel{
             this.stats[stat + "Boost"] = 0
         }
 
-        this.nature = poke.nature
+        this.nature = poke.nature || "Hardy"
         this.ability = this.getAbility()
         this.abilityOn = false
         this.item = poke.heldItem || poke.item || ""
@@ -323,7 +334,8 @@ class Panel{
                     if (j == i) continue
                     if (counterCheck === check) {
                         poke.moves.splice(j, 1)
-                        setdex[this.trainerID].mons[this.pokeID].moves = poke.moves
+                        if (!(this instanceof PlayerPanel) || this.isBoxSelection)
+                            setdex[this.trainerID].mons[this.pokeID].moves = poke.moves
                     }
                     
                 }
@@ -356,11 +368,11 @@ class Panel{
 		}
 		if (gen === 1) baseStats.spd = baseStats.spa; 
 		this.stats.calcHP()
-		// FIXME the Pokemon constructor expects non-dynamaxed HP
+		                                                         
 		if (this.stats.dynamax) this.stats.currentHP = Math.floor(this.stats.currentHP / 2);
 		return new calc.Pokemon(gen, this.pokemonName, {
-            heads: this.heads, //this should be working already within the calc but it doesn't?
-            weightkg: this.weightkg, //same goes here
+            heads: this.heads,                                                                 
+            weightkg: this.weightkg,                 
 			level: this.level,
 			ability: this.ability,
 			abilityOn: this.abilityOn,
@@ -372,7 +384,7 @@ class Panel{
 			isDynamaxed: this.stats.dynamax,
 			isSaltCure: this.saltcure,
 			alliesFainted: this.alliesFainted,
-			boostedStat: undefined, // ???
+			boostedStat: undefined,       
 			teraType: this.tera,
 			boosts: boosts,
 			curHP: this.stats.currentHP,
@@ -460,7 +472,7 @@ class Panel{
             var p1HD = (res.highLowRoll[0][2] / foe.curHP()) * 100
             var p2LD = (res.highLowRoll[1][1] / mon.curHP()) * 100
             var p2HD = (res.highLowRoll[1][2] / mon.curHP()) * 100
-            // check walling
+                            
             if (p2HD < 25 && p1HD > p2HD){
                 if (p1HD > 50){
                     this.box.idToNode[index].classList.add("mon-dmg-HC")
@@ -533,6 +545,61 @@ class PlayerPanel extends Panel{
         this.trainerName = "Player"
         this.trainer = setdex[0]
         this.lastTrainerID = 0
+    }
+
+    get isBoxSelection() {
+        return (this.select || "").split(";")[1] === "Player";
+    }
+
+    get selectTitle() {
+        return super.selectTitle;
+    }
+
+    set selectTitle(val) {
+        super.selectTitle = this.previewTrainerName
+            ? this.previewTrainerName + " : " + this.pokemonName
+            : this.isBoxSelection ? val : this.pokemonName;
+    }
+
+    parseSelector() {
+        const [species, source, slot] = this.select.split(";");
+
+        this.pokemonName = species;
+        this.previewTrainerName = null;
+        this.pokeID = null;
+
+                                                                    
+        this.trainerID = 0;
+        this.trainerName = "Player";
+        this.trainer = setdex[0];
+
+        $("#save-change").prop("hidden", true);
+
+        let preset;
+
+        if (source === "Player") {
+            this.pokeID = slot;
+            preset = this.trainer.mons[Number(slot)];
+        } else if (source && source.startsWith("Trainer:")) {
+            const trainer = setdex[Number(source.slice(8))];
+
+            if (trainer && trainer.mons && trainer.mons[Number(slot)]) {
+                preset = trainer.mons[Number(slot)];
+                this.previewTrainerName = trainer.trn;
+            }
+        }
+
+                                                                   
+                                         
+        this.pokemon = Object.assign(
+            structuredClone(pokedex[species]),
+            preset ? structuredClone(preset) : {},
+            {species: species}
+        );
+
+                                                           
+        if (preset && preset.species !== species)
+            delete this.pokemon.ability;
     }
 }
 

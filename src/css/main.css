@@ -1,4 +1,4 @@
-/* header */
+            
 a img {
     border: 0;
 }
@@ -80,7 +80,7 @@ a img {
     box-shadow: 0 1px 2px rgba(0,0,0,.2), inset 0 -1px 2px rgba(255,255,255,1);
     white-space: nowrap;
 
-    /* default colors */
+                        
     color: #222222;
     border: solid 1px #AAAAAA;
     background: #e3e3e3;
@@ -127,7 +127,7 @@ a img {
     border-color: hsl(100,30%,41%);
 }
 
-/* general page styling */
+                          
 html, body {
     font: 10pt Verdana, sans-serif;
     background-color: white;
@@ -206,7 +206,7 @@ th {
     font-size: 1.1em;
     margin: 0.5em 0;
 }
-.big-text #mainResult:hover {  /* indicates the presence of click-to-copy function */
+.big-text #mainResult:hover {                                                        
     cursor: pointer;
     opacity: 0.7;
 }
@@ -225,8 +225,8 @@ th {
     font-size: 0.8em;
 }
 .panel {
-    float: left; /* I like how my IDE yells me its an error*/
-    display: inline-block; /* required for honkaculate to work */
+    float: left;                                             
+    display: inline-block;                                       
 }
 .poke-info {
     width: 30em;
@@ -246,7 +246,7 @@ th {
     max-width: 30em;
     width: 30em;
 }
-/* general button styling */
+                            
 .btn {
     text-align: center;
     border: solid 1px #aaaaaa;
@@ -297,7 +297,7 @@ th {
 .btn-mid {
     border-radius: 0;
 }
-.visually-hidden:focus + .btn, /* Add visual indication when focusing on visually hidden elements */
+.visually-hidden:focus + .btn,                                                                      
 .btn:hover {
     z-index: 10;
     border-color: #777777;
@@ -312,14 +312,14 @@ th {
     cursor: default;
 }
 
-/* Hide element visually, but not from screen readers. See http://adrianroselli.com/2017/05/under-engineered-custom-radio-buttons-and-checkboxen.html */
+                                                                                                                                                        
 .visually-hidden {
     clip: rect(1px, 1px, 1px, 1px);
     height: 1px;
     overflow: hidden;
     position: absolute;
     top: auto;
-    white-space: nowrap; /* https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe */
+    white-space: nowrap;                                                                                            
 }
 
 .visually-hidden:disabled + .btn {
@@ -345,7 +345,7 @@ th {
     top: -8px;
 }
 
-/* header */
+            
 .move-result-group{
     min-width: 50em;
     margin: 1em 0 11.5em;
@@ -369,7 +369,7 @@ th {
     margin: 0 0 5px;
 }
 
-/* pokemon info */
+                  
 .poke-info label {
     display: inline-block;
     width: 6em;
@@ -436,7 +436,7 @@ select.toxic-counter {
 	padding: 3px 3px;
 }
 
-/* field info */
+                
 .field-info .btn {
     font-size: 0.8em;
 }
@@ -448,7 +448,7 @@ table.field {
     display: none;
 }
 
-/* select2 overrides */
+                       
 .select2-container .select2-choice > .select2-chosen {
     width: 350px;
     max-width: 350px;
@@ -466,12 +466,12 @@ table.field {
     background-position: -18px -4px;
 }
 
-/* Bootstrap */
+               
 .panel-group > .panel {
     clear: left;
 }
 
-/* ColVis */
+            
 .clear {
   clear: right;
 }
@@ -541,12 +541,12 @@ table.field {
     width: 100%;
 }
 
-/*
+  
 
-    F = Faster 
-    T = Speed tie
-    S = slower
-*/
+               
+                 
+              
+  
 .mon-speed-F{
     box-sizing: border-box;
     -moz-box-sizing: border-box;
@@ -581,79 +581,79 @@ table.field {
     background: var(--fieldset-color) !important;
 }
 .mon-dmg-W{
-    /* Is considerable a wall*/
+                               
     background: linear-gradient(to right, #0f0bf3 50%, var(--fieldset-color) 0%);
 }
 .mon-dmg-HC{
-    /* Is considerable a wall that may OHKO, hard counter*/
+                                                           
     background: linear-gradient(to right, #1295ec 50%, var(--fieldset-color) 0%);
 }
 .mon-dmg-4{
-    /*Gets OHKO*/
+                 
     background: linear-gradient(to right, var(--fieldset-color) 50%, #dd0b0b 0%);
 }
 .mon-dmg-3{
-    /*maybe gets OHKO*/
+                       
     background: linear-gradient(to right, var(--fieldset-color) 50%, #ff7f16 0%);
 }
 .mon-dmg-1{
-    /*inflicts OHKO*/
+                     
     background: linear-gradient(to right, #20d408 50%, var(--fieldset-color) 0%);
 }
 .mon-dmg-2{
-    /*may inflicts OHKO*/
+                         
     background: linear-gradient(to right, #daff08 50%, var(--fieldset-color) 0%);
 }
 
 .mon-dmg-14{
-    /*both sides Gets OHKO*/
+                            
     background: linear-gradient(to right, #20d408 50%, #dd0b0b 0%);
 }
 .mon-dmg-23{
-    /*both sides might inflict OHKO*/
+                                     
     background: linear-gradient(to right, #daff08 50%, #ff7f16 0%);
 }
 .mon-dmg-13{
-    /*inflict OHKO but may Gets OHKO*/
+                                      
     background: linear-gradient(to right, #20d408 50%, #ff7f16 0%);
 }
 .mon-dmg-24{
-    /*may inflict OHKO but Gets OHKO*/
+                                      
     background: linear-gradient(to right, #daff08 50%, #dd0b0b 0%);
 }
 
 .move-dmg-0{
-    /* exactly 0 % */
+                     
     background: rgb(148,172,175);
     background: linear-gradient(90deg, rgba(148,172,175,0.5004202364539565) 0%, rgba(244,254,255,0.1922969871542367) 100%);
 }
 
 .move-dmg-1{
-    /* less than 25% */
+                       
     background: rgb(65,198,214);
     background: linear-gradient(90deg, rgba(65,198,214,0.5004202364539565) 0%, rgba(244,254,255,0.1922969871542367) 100%);
 }
 
 .move-dmg-2{
-    /* less than 50% */
+                       
     background: rgb(38,196,79);
     background: linear-gradient(90deg, rgba(38,196,79,0.5004202364539565) 0%, rgba(244,254,255,0.1922969871542367) 100%);
 }
 
 .move-dmg-3{
-    /* less than 75% */
+                       
     background: rgb(190,208,26);
     background: linear-gradient(90deg, rgba(190,208,26,0.5004202364539565) 0%, rgba(244,254,255,0.1922969871542367) 100%);
 }
 
 .move-dmg-4{
-    /* less than 100% */
+                        
     background: rgb(208,143,26);
     background: linear-gradient(90deg, rgba(208,143,26,0.5004202364539565) 0%, rgba(244,254,255,0.1922969871542367) 100%);
 }
 
 .move-dmg-5{
-    /* more than 100% */
+                        
     background: rgb(208,58,26);
     background: linear-gradient(90deg, rgba(208,58,26,0.5004202364539565) 0%, rgba(244,254,255,0.1922969871542367) 100%);
 }
@@ -825,7 +825,7 @@ table.field {
   transform: rotate(90deg);
   Z-index: 5;
 }
-/* Damage reduction berry background*/
+                                      
 [data-id="Babiri Berry"]{
     background:#B8B8D0; 
 } 
@@ -907,7 +907,7 @@ table.field {
 	z-index: 12;
 	position: fixed;
 	min-height: fit-content;
-	/* margin: auto; */
+	                   
 	left: 0;
 	right: 0;
 	margin-left: auto;

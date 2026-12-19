@@ -418,7 +418,7 @@ export class Types implements I.Types {
   }
 
   get(id: I.ID) {
-    // toID('???') => '', as do many other things, but returning the '???' type seems appropriate :)
+                                                                                                    
     return TYPES_BY_ID[this.gen][id];
   }
 

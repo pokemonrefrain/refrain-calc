@@ -1,4 +1,4 @@
-// Refrain trainer encounter data.
+                                  
 var TRAINER_DEX = [
   {
     "trn": "Player",

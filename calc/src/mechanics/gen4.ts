@@ -27,7 +27,7 @@ export function calculateDPP(
   field: Field,
   defenderFriend?: Pokemon
 ) {
-  // #region Initial
+                    
 
   checkAirLock(attacker, field);
   checkAirLock(defender, field);
@@ -147,7 +147,7 @@ export function calculateDPP(
 
   let typeEffectiveness = type1Effectiveness * type2Effectiveness;
 
-  // Iron Ball ignores Klutz in generation 4
+                                            
   if (typeEffectiveness === 0 && move.hasType('Ground') && defender.hasItem('Iron Ball')) {
     if (type1Effectiveness === 0) {
       type1Effectiveness = 1;
@@ -193,8 +193,8 @@ export function calculateDPP(
   }
   const turnOrder = attacker.stats.spe > defender.stats.spe ? 'first' : 'last';
 
-  // #endregion
-  // #region Base Power
+               
+                       
 
   switch (move.name) {
   case 'Brine':
@@ -319,8 +319,8 @@ export function calculateDPP(
     desc.defenderAbility = defender.ability;
   }
 
-  // #endregion
-  // #region (Special) Attack
+               
+                             
 
   const attackStat = isPhysical ? 'atk' : 'spa';
   desc.attackEVs = getEVDescriptionText(gen, attacker, attackStat, attacker.nature);
@@ -379,8 +379,8 @@ export function calculateDPP(
     desc.attackerItem = attacker.item;
   }
 
-  // #endregion
-  // #region (Special) Defense
+               
+                              
 
   const defenseStat = isPhysical ? 'def' : 'spd';
   desc.defenseEVs = getEVDescriptionText(gen, defender, defenseStat, defender.nature);
@@ -438,8 +438,8 @@ export function calculateDPP(
     defense = 1;
   }
 
-  // #endregion
-  // #region Damage
+               
+                   
 
   let baseDamage = Math.floor(
     Math.floor((Math.floor((2 * attacker.level) / 5 + 2) * basePower * attack) / 50) / defense
@@ -502,7 +502,7 @@ export function calculateDPP(
   }
 
   if (move.named('Pursuit') && field.defenderSide.isSwitching === 'out') {
-    // technician negates switching boost, thanks DaWoblefet
+                                                            
     if (attacker.hasAbility('Technician')) {
       baseDamage = Math.floor(baseDamage * 1);
     } else {
@@ -511,8 +511,8 @@ export function calculateDPP(
     }
   }
 
-  // the random factor is applied between the LO mod and the STAB mod, so don't apply anything
-  // below this until we're inside the loop
+                                                                                              
+                                           
   let stabMod = 1;
   if (move.hasType(...attacker.types)) {
     if (attacker.hasAbility('Adaptability')) {
@@ -559,7 +559,7 @@ export function calculateDPP(
   }
   result.damage = damage;
 
-  // #endregion
+               
 
   return result;
 }

@@ -56,6 +56,6 @@ function selectItem(ev) {
 $(document).ready(function(){
     PLAYER_AVAILABLE_ITEMS = PLAYER_AVAILABLE_ITEMS || items;
     deserializeBattleItems()
-    // load images asynchronously to not hinder the loading speed
+                                                                 
     setTimeout(populateItemBox, 0);
 });

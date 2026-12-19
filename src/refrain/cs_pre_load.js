@@ -1,39 +1,39 @@
 
-// Pokémon Refrain - Custom Typing Overrides
+                                            
 
-// Brionne: Water / Fairy
+                         
 calc.SPECIES[9]["Brionne"].types = ["Water", "Fairy"];
 SPECIES_BY_ID[9]["brionne"].types = ["Water", "Fairy"];
 
-// Floragato: Grass / Dark
+                          
 calc.SPECIES[9]["Floragato"].types = ["Grass", "Dark"];
 SPECIES_BY_ID[9]["floragato"].types = ["Grass", "Dark"];
 
-// Braixen: Fire / Psychic
+                          
 calc.SPECIES[9]["Braixen"].types = ["Fire", "Psychic"];
 SPECIES_BY_ID[9]["braixen"].types = ["Fire", "Psychic"];
 
-// Braixen: Fire / Psychic
+                          
 calc.SPECIES[9]["Quaxwell"].types = ["Water", "Fighting"];
 SPECIES_BY_ID[9]["quaxwell"].types = ["Water", "Fighting"];
 
-// Pokémon Refrain - Custom Base Stat Overrides
+                                               
 
-// Raichu-Alola: Attack 85 -> 70, Special Attack 95 -> 110
+                                                          
 calc.SPECIES[9]["Raichu-Alola"].bs.at = 70;
 calc.SPECIES[9]["Raichu-Alola"].bs.sa = 110;
 
 SPECIES_BY_ID[9]["raichualola"].baseStats.atk = 70;
 SPECIES_BY_ID[9]["raichualola"].baseStats.spa = 110;
 
-// Azumarill: Attack 50 -> 65
+                             
 calc.SPECIES[9]["Azumarill"].bs.at = 65;
 
 SPECIES_BY_ID[9]["azumarill"].baseStats.atk = 65;
 
-// ============================================================
-// REFRAIN - Mega Scrafty species registration
-// ============================================================
+                                                               
+                                              
+                                                               
 (function () {
     const name = "Scrafty-Mega";
     const id = "scraftymega";
@@ -50,7 +50,7 @@ SPECIES_BY_ID[9]["azumarill"].baseStats.atk = 65;
         sp: 68
     };
 
-    // Register UI species data.
+                                
     rawSpecies[name] = {
         ...rawSpecies["Scrafty"],
         baseSpecies: "Scrafty",
@@ -62,7 +62,7 @@ SPECIES_BY_ID[9]["azumarill"].baseStats.atk = 65;
 
     delete rawSpecies[name].otherFormes;
 
-    // Register damage engine species data.
+                                           
     liveSpecies[id] = {
         ...liveSpecies["scrafty"],
         name: name,
@@ -83,7 +83,7 @@ SPECIES_BY_ID[9]["azumarill"].baseStats.atk = 65;
 
     delete liveSpecies[id].otherFormes;
 
-    // Register Mega Scrafty as an alternate form.
+                                                  
     rawSpecies["Scrafty"].otherFormes = [
         ...new Set([
             ...(rawSpecies["Scrafty"].otherFormes || []),
@@ -99,4 +99,13 @@ SPECIES_BY_ID[9]["azumarill"].baseStats.atk = 65;
     ];
 
     console.log("Refrain: Mega Scrafty registered.");
+})();
+
+(function () {
+    const name = "Scraftinite";
+    if (!calc.ITEMS[9].includes(name)) calc.ITEMS[9].push(name);
+    calc.MEGA_STONES[name] = "Scrafty";
+    ITEMS_BY_ID[9].scraftinite = {
+        kind: "Item", id: "scraftinite", name: name, megaEvolves: "Scrafty"
+    };
 })();

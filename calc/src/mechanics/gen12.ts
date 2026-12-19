@@ -33,7 +33,7 @@ export function calculateRBYGSC(
     return result;
   }
 
-  // Fixed damage moves (eg. Night Shade) ignore type effectiveness in Gen 1
+                                                                            
   if (gen.num === 1) {
     const fixedDamage = handleFixedDamageMoves(attacker, move);
     if (fixedDamage) {
@@ -74,7 +74,7 @@ export function calculateRBYGSC(
     }
   }
 
-  //in gen 1, Super fang can hit ghosts
+                                       
   if (gen.num === 1 && (move.named('Super Fang'))) {
       const lostHP = Math.floor(defender.curHP() / 2) || 1;
       result.damage = lostHP;
@@ -104,15 +104,15 @@ export function calculateRBYGSC(
     desc.hits = move.hits;
   }
 
-  // Flail and Reversal are variable BP and never crit
+                                                      
   if (move.named('Flail', 'Reversal')) {
     move.isCrit = false;
     const p = Math.floor((48 * attacker.curHP()) / attacker.maxHP());
     move.bp = p <= 1 ? 200 : p <= 4 ? 150 : p <= 9 ? 100 : p <= 16 ? 80 : p <= 32 ? 40 : 20;
     desc.moveBP = move.bp;
   } else if (move.named('Present') && !move.bp) {
-    // Present is technically 0 BP so we default to 40 in that case, but the UI may override the
-    // base power in order to simulate the scenarios where it is 80 or 120 BP.
+                                                                                                
+                                                                              
     move.bp = 40;
   }
 
@@ -126,8 +126,8 @@ export function calculateRBYGSC(
   let at = attacker.stats[attackStat]!;
   let df = defender.stats[defenseStat]!;
 
-  // Whether we ignore Reflect, Light Screen, stat stages, and burns if attack is a crit differs
-  // by gen - in gen 2 we also need to check that the attacker does not have stat stage advantage
+                                                                                                
+                                                                                                 
   const ignoreMods = move.isCrit &&
     (gen.num === 1 ||
     (gen.num === 2 && attacker.boosts[attackStat]! <= defender.boosts[defenseStat]!));
@@ -174,8 +174,8 @@ export function calculateRBYGSC(
     df = Math.floor(df / 4) % 256;
   }
 
-  // Gen 2 Present has a glitched damage calculation using the secondary types of the Pokemon
-  // for the Attacker's Level and Defender's Defense.
+                                                                                             
+                                                     
   if (move.named('Present')) {
     const lookup: {[id: string]: number} = {
       Normal: 0, Fighting: 1, Flying: 2, Poison: 3, Ground: 4, Rock: 5, Bug: 7,
@@ -197,7 +197,7 @@ export function calculateRBYGSC(
     Math.floor((Math.floor((2 * lv) / 5 + 2) * Math.max(1, at) * move.bp) / Math.max(1, df)) / 50
   );
 
-  // Gen 1 handles move.isCrit above by doubling level
+                                                      
   if (gen.num === 2 && move.isCrit) {
     baseDamage *= 2;
     desc.isCritical = true;
@@ -208,7 +208,7 @@ export function calculateRBYGSC(
     desc.isSwitching = 'out';
   }
 
-  // In Gen 2 and no other gens, Dragon Fang in a no-op and Dragon Scale erroneously has its effect
+                                                                                                   
   const itemBoostType =
     attacker.hasItem('Dragon Fang')
       ? undefined
@@ -244,7 +244,7 @@ export function calculateRBYGSC(
     baseDamage = Math.floor(baseDamage * typeEffectiveness);
   }
 
-  // Flail and Reversal don't use random factor
+                                               
   if (move.named('Flail', 'Reversal')) {
     result.damage = baseDamage;
     return result;
@@ -252,10 +252,10 @@ export function calculateRBYGSC(
 
   result.damage = [];
   for (let i = 217; i <= 255; i++) {
-    if (gen.num === 2) { // in gen 2 damage is always rounded up to 1. TODO ADD TESTS
+    if (gen.num === 2) {                                                             
       result.damage[i - 217] = Math.max(1, Math.floor((baseDamage * i) / 255));
     } else {
-      if (baseDamage === 1) { // in gen 1 the random factor multiplication is skipped if damage = 1
+      if (baseDamage === 1) {                                                                      
         result.damage[i - 217] = 1;
       } else {
         result.damage[i - 217] = Math.floor((baseDamage * i) / 255);

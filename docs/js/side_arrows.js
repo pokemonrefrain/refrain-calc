@@ -24,25 +24,25 @@ function sideCollapsersCorrection(ev) {
 	var offset = node.sisterEl.offsetTop;
 	var relativeHeight = node.parentNode.offsetTop;
 	if (prev) {
-		//since the position is absolute, this will prevent from eating fellows.
+		                                                                        
 		var prevLowPos = prev.offsetTop + prev.offsetHeight; - relativeHeight;
-		if (offset == 0) {// collapsed
+		if (offset == 0) {            
 			offset = prevLowPos;
-		} else {// standing
+		} else {           
 			offset = offset - relativeHeight;
 			if (offset < prevLowPos) {
 				offset = prevLowPos;
 			}
 		}
 	} else {
-		if (offset == 0) {// collapsed
+		if (offset == 0) {            
 			offset = node.offsetTop;
-		} else {// standing
+		} else {           
 			offset = offset - relativeHeight;
 		}
 	}
 	node.style.top = offset + "px"
-	//propagate to next buttons
+	                           
 	if (node.nextEl) {
 		node.nextEl.onclick()
 	}
@@ -95,10 +95,10 @@ function setupSideCollapsers() {
 	var rigtBtns = document.getElementsByClassName("r-side-button");
 	applyF(leftBtns);
 	applyF(rigtBtns);
-	/*
-		readjust the left buttons
-		Because i couldn't find a proper way to do it with css
-	*/
+	  
+                           
+                                                        
+   
 	for (var i = 0; i < leftBtns.length; i++) {
 		leftBtns[i].style.left = "-" + leftBtns[i].offsetWidth + "px";
 

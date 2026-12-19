@@ -40,9 +40,9 @@ describe('Stats', () => {
       }
     }
 
-    // Shedinja
+               
     expect(Stats.calcStat(Generations.get(8), 'hp', 1, 31, 252, 100, 'Jolly')).toBe(1);
-    // no nature
+                
     expect(Stats.calcStat(Generations.get(8), 'atk', 100, 31, 252, 100)).toBe(299);
   });
 
@@ -78,7 +78,7 @@ describe('Stats', () => {
   });
 
   test('gen 2 modifications', () => {
-    expect(getModifiedStat(158, -1, Generations.get(2))).toBe(104); // Snorlax after Curse
-    expect(getModifiedStat(238, -1, Generations.get(2))).toBe(157); // Skarmory after Curse
+    expect(getModifiedStat(158, -1, Generations.get(2))).toBe(104);                       
+    expect(getModifiedStat(238, -1, Generations.get(2))).toBe(157);                        
   });
 });

@@ -1,20 +1,20 @@
-/*
- * POKEMON: REFRAIN - Gen 9 move base-power/type overrides
- * Refrain move balance overrides.
- *
- * Existing moves: change ONLY base power (bp/basePower) and/or type.
- * Four late-generation moves absent in upstream UNC are registered with
- * the configured category, because a new move needs that basic metadata.
- * No changes to accuracy, PP, critical-hit rates, effects, or targeting.
- *
- * INSTALL: include AFTER ./cs_pre_load.js and BEFORE ../js/ui_globals.js:
- *   <script type="text/javascript" src="./refrain_move_patch.js"></script>
- *
- * VERIFY (Firefox console):
- *   REFRAIN_MOVE_PATCH_INFO
- *   calc.MOVES[9]["Grassy Glide"].bp
- *   calc.Generations.get(9).moves.get("grassyglide").basePower
- */
+  
+                                                          
+                                  
+  
+                                                                     
+                                                                        
+                                                                         
+                                                                         
+  
+                                                                          
+                                                                           
+  
+                            
+                            
+                                     
+                                                               
+   
 (function () {
     "use strict";
 
@@ -186,6 +186,12 @@
                 "type": "Grass",
                 "category": "Special"
         },
+        "Psychic Noise": {
+                "bp": 75,
+                "type": "Psychic",
+                "category": "Special",
+                "isSound": true
+        },
         "Supercell Slam": {
                 "bp": 110,
                 "type": "Electric",
@@ -201,11 +207,11 @@
         return;
     }
 
-    // UNC keeps two separate move databases:
-    //   calc.MOVES[9]      - displayed/UI move data (bp/type)
-    //   MOVES_BY_ID[9]    - engine move data (basePower/type)
-    // Changing only the first will NOT reliably change calculated damage.
-    // MOVES_BY_ID comes from ../calc/data/moves.js loaded before this file.
+                                             
+                                                              
+                                                              
+                                                                          
+                                                                            
     if (typeof MOVES_BY_ID === "undefined" || !MOVES_BY_ID[GEN]) {
         console.error("Refrain move patch: engine MOVES_BY_ID[9] unavailable. Check script order.");
         return;
@@ -228,8 +234,8 @@
                 missing.push(name);
                 return;
             }
-            // Minimal support for moves missing from the upstream UNC release.
-            // No extra move-specific effects are invented here.
+                                                                               
+                                                                
             ui = uiMoves[name] = {
                 bp: patch.bp,
                 type: patch.type,
@@ -242,11 +248,12 @@
                 basePower: patch.bp,
                 type: patch.type,
                 category: patch.category,
-                flags: {}
+                flags: patch.isSound ? {sound: 1} : {}
             };
+            if (patch.isSound) ui.isSound = true;
             added.push(name);
         } else if (!ui || !engine) {
-            // Refuse to silently fix just the display or just the engine.
+                                                                          
             missing.push(name + " (incomplete UI/engine record)");
             return;
         }
@@ -261,6 +268,11 @@
         }
         applied++;
     });
+
+    if (!uiMoves["Vice Grip"] && uiMoves["Vise Grip"]) {
+        uiMoves["Vice Grip"] = {...uiMoves["Vise Grip"]};
+        engineMoves.vicegrip = {...engineMoves.visegrip, id: "vicegrip", name: "Vice Grip"};
+    }
 
     window.REFRAIN_MOVE_PATCH_INFO = {
         version: "1.0",

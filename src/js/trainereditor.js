@@ -73,7 +73,7 @@ function getSrcImgPokemon(pokeName) {
 	if (!pokeName) {
 		return;
 	}
-	//edge cases first
+	                  
 	if (pokeName == "Zygarde-10%") {
 		pokeName = "Zygarde-10%25";
 	} else if (pokeName == "Aegislash-Shield") {
@@ -82,12 +82,12 @@ function getSrcImgPokemon(pokeName) {
 	return "https://raw.githubusercontent.com/May8th1995/sprites/master/" + pokeName + ".png";
 
 }
-// Check whether control button is pressed
+                                          
 $(document).keydown(function (event) {
 	if (event.which == "17")
 		cntrlIsPressed = true;
 	else if (event.which == 65 && cntrlIsPressed) {
-		// Cntrl+  A
+		            
 	} else if (event.key === "Escape") {
 		settingsMenuToggle()
 	}
@@ -97,7 +97,7 @@ $(document).keyup(function () {
 	cntrlIsPressed = false;
 });
 var cntrlIsPressed = false;
-/* dragging for pokemons in boxes*/
+                                   
 function allowDrop(ev) {
 	ev.preventDefault();
 }
@@ -111,7 +111,7 @@ function drop(ev) {
 	ev.preventDefault();
 	if (ev.target.closest(".dropzone")) {
 		if (ev.target.tagName === "IMG") {
-			// swap
+			       
 			var prev1 = pokeDragged.previousElementSibling;
 			if (!prev1) {
 				ev.target.after(pokeDragged);
@@ -235,7 +235,7 @@ function createPokemon(pokeInfo) {
 		pokeInfo.isDynamaxed = isDynamaxed;
 		calcHP(pokeInfo);
 		var curHP = ~~pokeInfo.find(".current-hp").val();
-		// FIXME the Pokemon constructor expects non-dynamaxed HP
+		                                                         
 		if (isDynamaxed) curHP = Math.floor(curHP / 2);
 		var types = [pokeInfo.find(".type1").val(), pokeInfo.find(".type2").val()];
 		return new calc.Pokemon(gen, name, {
@@ -325,7 +325,7 @@ function legacyStatToStat(st) {
 	}
 }
 
-// input field validation
+                         
 var bounds = {
 	"level": [0, 100],
 	"base": [1, 255],
@@ -360,7 +360,7 @@ $("input:radio[name='format']").change(function () {
 	$(".format-specific").not("." + gameType.toLowerCase()).hide();
 });
 
-// auto-calc stats and current HP on change
+                                           
 $(".level").keyup(function () {
 	var poke = $(this).closest(".poke-info");
 	calcHP(poke);
@@ -467,7 +467,7 @@ function drawHealthBar(poke, max, current) {
 	}
 	healthbar.css("background", "linear-gradient(to right, " + fillColor + " " + fillPercent + "%, white 0%");
 }
-// TODO: these HP inputs should really be input type=number with min=0, step=1, constrained by max=maxHP or 100
+                                                                                                               
 $(".current-hp").keyup(function () {
 	var max = $(this).parent().children(".max-hp").text();
 	validate($(this), 0, max);
@@ -574,7 +574,7 @@ function autosetTerrain(ability, i) {
 		lastManualTerrain = currentTerrain;
 		lastAutoTerrain[1 - i] = "";
 	}
-	// terrain input uses checkbox instead of radio, need to uncheck all first
+	                                                                          
 	$("input:checkbox[name='terrain']:checked").prop("checked", false);
 	switch (ability) {
 	case "Electric Surge":
@@ -743,7 +743,7 @@ function correctCompactedIVEV(pokemon){
 		var sa = pokemon.evs.sa ? pokemon.evs.sa : pokemon.evs[3] ? pokemon.evs[3] : 0;
 		var sd = pokemon.evs.sd ? pokemon.evs.sd : pokemon.evs[4] ? pokemon.evs[4] : 0;
 		var sp = pokemon.evs.sp ? pokemon.evs.sp : pokemon.evs[5] ? pokemon.evs[5] : 0;
-		if (typeof at === "function") at = pokemon.evs[1] //at is array function of at()...
+		if (typeof at === "function") at = pokemon.evs[1]                                  
 		pokemon.evs = {hp: hp, at: at, df, df, sa: sa, sd: sd, sp:sp};
 	}
 	if (pokemon.ivs){
@@ -762,10 +762,10 @@ function correctCompactedIVEV(pokemon){
 
 
 function correctHiddenPower(pokemon) {
-	// After Gen 7 bottlecaps means you can have a HP without perfect IVs
+	                                                                     
 	if (gen >= 7 && pokemon.level >= 100) return pokemon;
 
-	// Convert the legacy stats table to a useful one, and also figure out if all are maxed
+	                                                                                       
 	var ivs = {};
 	var maxed = true;
 	for (var i = 0; i <= LEGACY_STATS[9].length; i++) {
@@ -778,14 +778,14 @@ function correctHiddenPower(pokemon) {
 	for (var i = 0; i < pokemon.moves.length; i++) {
 		var m = pokemon.moves[i].match(HIDDEN_POWER_REGEX);
 		if (!m) continue;
-		// The Pokemon has Hidden Power and is not maxed but the types don't match we don't
-		// want to attempt to reconcile the user's IVs so instead just correct the HP type
+		                                                                                   
+		                                                                                  
 		if (!maxed && expected.type !== m[1]) {
 			pokemon.moves[i] = "Hidden Power " + expected.type;
 		} else {
-			// Otherwise, use the default preset hidden power IVs that PS would use
+			                                                                       
 			var hpIVs = calc.Stats.getHiddenPowerIVs(GENERATION, m[1]);
-			if (!hpIVs) continue; // some impossible type was specified, ignore
+			if (!hpIVs) continue;                                              
 
 			pokemon.ivs = pokemon.ivs || {hp: 31, at: 31, df: 31, sa: 31, sd: 31, sp: 31};
 			pokemon.dvs = pokemon.dvs || {hp: 15, at: 15, df: 15, sa: 15, sd: 15, sp: 15};
@@ -821,7 +821,7 @@ function calcHP(poke) {
 	var prevMaxHP = Number($maxHP.attr('data-prev')) || total;
 	var $currentHP = poke.find(".current-hp");
 	var prevCurrentHP = $currentHP.attr('data-set') ? Math.min(Number($currentHP.val()), prevMaxHP) : prevMaxHP;
-	// NOTE: poke.find(".percent-hp").val() is a rounded value!
+	                                                           
 	var prevPercentHP = 100 * prevCurrentHP / prevMaxHP;
 
 	$maxHP.text(total);
@@ -846,7 +846,7 @@ function calcStat(poke, StatID) {
 		evs = ~~stat.find(".evs").val();
 		if (StatID !== "hp") nature = poke.find(".nature").val();
 	}
-	// Shedinja still has 1 max HP during the effect even if its Dynamax Level is maxed (DaWoblefet)
+	                                                                                                
 	var total = calc.calcStat(gen, legacyStatToStat(StatID), base, ivs, evs, level, nature);
 	if (gen > 7 && StatID === "hp" && poke.isDynamaxed && total !== 1) {
 		total *= 2;
@@ -910,12 +910,12 @@ function clearField() {
 function getSetOptions() {
 	var setOptions = [];
 	if (!document.getElementById('pokemons-only').checked) {
-		//the zero trainer is off because it means no trainer in further devellopement
+		                                                                              
 		for (var i = 1; i < setdex.length; i++) {
 			var trainer = setdex[i];
 			setOptions.push({
 				text: trainer.trn,
-				id: i, /*without id it doesn't get selectable*/
+				id: i,                                         
 			});
 			if (document.getElementById('no-pokedex').checked || document.getElementById("any-selection").checked) {
 				if (!trainer.mons) {
@@ -1020,7 +1020,7 @@ function getTerrainEffects() {
 		}
 		break;
 	case "ability":
-		// with autoset, ability change may cause terrain change, need to consider both sides
+		                                                                                     
 		var terrainValue = $("input:checkbox[name='terrain']:checked").val();
 		if (terrainValue === "Electric") {
 			$("#p1").find(".status").prop("disabled", false);
@@ -1040,7 +1040,7 @@ function getTerrainEffects() {
 	default:
 		$("input:checkbox[name='terrain']").not(this).prop("checked", false);
 		if ($(this).prop("checked") && $(this).val() === "Electric") {
-			// need to enable status because it may be disabled by Misty Terrain before.
+			                                                                            
 			$("#p1").find(".status").prop("disabled", false);
 			$("#p2").find(".status").prop("disabled", false);
 			$("#p1").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p1")));
@@ -1060,11 +1060,11 @@ function getTerrainEffects() {
 
 function loadDefaultLists() {
 	$(".set-selector").select2({
-		//when a result is push to deal with the rendering it goes throught it function here
+		                                                                                    
 		formatResult: function (object) {
 			return object.isMon ? object.text : "<b>" + object.text + "</b>";
 		},
-		//gets called when the user type something in
+		                                             
 		query: function (query) {
 			var pageSize = 30;
 			var results = [];
@@ -1083,7 +1083,7 @@ function loadDefaultLists() {
 				more: results.length >= query.page * pageSize
 			});
 		},
-		// gets called after the initialization
+		                                       
 		initSelection: function (element, callback) {
 			callback(getSetOptions()[1]);
 		}
@@ -1103,7 +1103,7 @@ function allPokemon(selector) {
 
 function saveTrigger(ev) {
 	var isUser = ev.originalEvent ? ev.originalEvent.isTrusted : false;
-	if (isUser || ev.added) { //ev.added is for the moves buttons
+	if (isUser || ev.added) {                                    
 		$('#save-change').attr("hidden", false);
 	}
 }
@@ -1136,7 +1136,7 @@ function saveTrainerPokemon() {
     delete poke.name
 	delete poke.dynamaxLevel
     delete poke.boostedStat
-	poke.level = 0 //typical of redux elite
+	poke.level = 0                         
 	delete poke.id
     if (!poke.teraType) delete poke.teraTyp
 	if(setdex[window.current_trainer_id].flagid){
@@ -1209,7 +1209,7 @@ $(".move-selector").change(function () {
 			moveGroupObj.children(".move-bp").val(actual.power);
 		}
 	} else if (gen >= 2 && gen <= 6 && HIDDEN_POWER_REGEX.test($(this).attr('data-prev'))) {
-		// If this selector was previously Hidden Power but now isn't, reset all IVs/DVs to max.
+		                                                                                        
 		var pokeObj = $(this).closest(".poke-info");
 		for (var i = 0; i < LEGACY_STATS[gen].length; i++) {
 			var legacyStat = LEGACY_STATS[gen][i];
@@ -1241,20 +1241,20 @@ $(".move-selector").change(function () {
 	moveGroupObj.children(".move-z").prop("checked", false);
 });
 
-//flag => "mons", "rem", "insane, "alt"
+                                       
 function trainerTeamChange(flag, id){
 	saveTrainerPokemon();
 	if (!flag) return
 	var trn = setdex[current_trainer_id]
 	switch(flag){
 		case "alt":
-			// if we're in a rematch, put it down
+			                                     
 			if (trn.swp){
 				trn.mons = trn.swp;
 				delete trn.swp;
 				delete trn.flagid
 			}
-			// if we change from the base one, we need to save it in the trainer swap
+			                                                                         
 			if (!trn.trnswp){
 				trn.trnswp = {
 					trn : trn.trn,
@@ -1262,9 +1262,9 @@ function trainerTeamChange(flag, id){
 					rem : trn.rem,
 				}
 			}
-			// then we can change all the trainer settings to the currentrainer
-			// like taking the fork of the little kitchen inside the kitchen to replace the fork of the kitchen
-			// Jeez i plain my future self to have to understand my current code, it's very wonderlandish
+			                                                                   
+			                                                                                                   
+			                                                                                             
 			if (id === "Base"){
 				trn.trn = trn.trnswp.trn
 				trn.mons = trn.trnswp.mons
@@ -1307,7 +1307,7 @@ function trainerTeamChange(flag, id){
 }
 function rematchAlternativeShow(trainer){
 	if (!trainer) return
-	//rematch
+	         
 	var div = document.getElementById("rematches");
 	if (trainer.rem){
 		div.removeAttribute("hidden");
@@ -1327,7 +1327,7 @@ function rematchAlternativeShow(trainer){
 	} else{
 		div.setAttribute("hidden", true);
 	}
-	// alternative or insane
+	                        
 	div = document.getElementById("alternatives")
 	if (!trainer.insane && !trainer.alt){
 		div.setAttribute("hidden", true);
@@ -1370,7 +1370,7 @@ function boxOppositeTrainer(trainer){
 		var poke = trainer.mons[i];
 		addBoxed(box, poke, i);
 	}
-	//this is to skip saving the mon, it causes bug
+	                                               
 	var select = $("#p2").closest(".panel").find("input.set-selector");
 	var tar = box.children[0];
 	select2Select(select, tar.dataset.id, tar.dataset.title);
@@ -1384,16 +1384,16 @@ function parseSelector(value) {
 	if (parsed.length == 3) {
 		pokeID = parsed[2];
 		window.current_pokemon_id = pokeID;
-		//it's a pokemon from a trainer
+		                               
 		if (parsed[1] == "Player") {
-			// from the player
+			                  
 			trainerID = 0;
 			trainer = setdex[trainerID];
 			pokemon = trainer.mons[pokeID];
 			pokemon = Object.assign(pokemon, pokedex[pokemon.species]);
 			return [trainerID, trainer, pokemon, pokemonName];
 		} else {
-			//for a NPC
+			           
 			trainerID = window.dexset[parsed[1]];
 			trainer = setdex[trainerID];
 			pokemon = trainer.mons[pokeID];
@@ -1404,10 +1404,10 @@ function parseSelector(value) {
 		trainerID = parseInt(pokemonName);
 		window.current_pokemon_id = 0;
 		if (isNaN(trainerID)) {
-			//It's a pokemon
+			                
 			return [null, null, pokedex[pokemonName], pokemonName];
 		} else {
-			//It's a trainer
+			                
 			trainer = setdex[trainerID];
 			pokemon = trainer.mons[0];
 			pokemon = Object.assign(pokemon, pokedex[pokemon.species]);
@@ -1419,7 +1419,7 @@ function parseSelector(value) {
 		}
 	}
 }
-// auto-update set details on select
+                                    
 $(".set-selector").change(function () {
 	var id = $(this).val();
 	var parsed = parseSelector(id);
@@ -1429,9 +1429,9 @@ $(".set-selector").change(function () {
 		pokemonName = parsed[3]
 	if (trainer) {
 		if (trainerID == 0 || window.current_trainer_id == trainerID) {
-			//Trainer hasn't changed or it's the player's mon
+			                                                 
 		} else {
-			// changed trainer
+			                  
 			if (trainer.swp) trainer.mons = trainer.swp
 			document.getElementById("trainer-edition-name").value = trainer.trn;
 			switchToModTrainer();
@@ -1550,7 +1550,7 @@ function setDataPanel(panel, pokemonName, pokemon, trainer) {
 	abilityObj.change();
 	itemObj.change();
 	if (pokemon.gender === "N") {
-		//pokeObj.find(".gender").parent().hide();
+		                                          
 		pokeObj.find(".gender").val("N");
 	} else {
 		var genderDiv = pokeObj.find(".gender");
@@ -1563,7 +1563,7 @@ function setDataPanel(panel, pokemonName, pokemon, trainer) {
 	window.NO_CALC = false;
 }
 
-/*imitate a manual selection*/
+                              
 function select2Select(select, id, title) {
 	select.val(id);
 	select.change();
@@ -1576,7 +1576,7 @@ function iconMonClicked(ev) {
 	select2Select(select, tar.dataset.id, tar.dataset.title);
 }
 
-//check if a trainer has already the same name, return its id
+                                                             
 function checkPreExistingTrainer(tName) {
 	for (var i = 0, iLen = setdex.length; i < iLen; i++) {
 		if (setdex[i].trn == tName) return i;
@@ -1666,7 +1666,7 @@ function rowChangePos(ev) {
 
 function saveTrainerListOrder() {
 	var table = document.getElementById("trn-table");
-	//reverse trainer dex
+	                     
 	var dexset = [];
 	for (var a in setdex) {
 		var name = setdex[a].trn;
@@ -1678,7 +1678,7 @@ function saveTrainerListOrder() {
 		var trainerName = row.children[0].innerText;
 		var trainerID = dexset[trainerName];
 		if (!trainerID) {
-			continue; //weird bugs with some text difference (spaces and stuff), will fix if it became more a hassle
+			continue;                                                                                               
 		}
 		tempDexSet.push(setdex[trainerID]);
 		row.children[0].dataset.id = trainerID;
@@ -1917,13 +1917,13 @@ $(document).ready(function () {
 	$(".move-selector").select2({
 		dropdownAutoWidth: true,
 		matcher: function (term, text) {
-			// 2nd condition is for Hidden Power
+			                                    
 			return text.toUpperCase().indexOf(term.toUpperCase()) === 0 || text.toUpperCase().indexOf(" " + term.toUpperCase()) >= 0;
 		}
 	});
 	var trainerid = JSON.parse(localStorage.getItem(GameName + "tid")) || 1;
 	if (setdex.length < 2) {
-		//keep the trainer unselected
+		                             
 	} else {
 		selectTrainer(trainerid);
 	}
@@ -1953,7 +1953,7 @@ $(document).ready(function () {
 	$("#export-file").click(exportFile);
 });
 
-/* Click-to-copy function */
+                            
 $("#mainResult").click(function () {
 	navigator.clipboard.writeText($("#mainResult").text()).then(function () {
 		document.getElementById('tooltipText').style.visibility = 'visible';

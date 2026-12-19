@@ -1,4 +1,4 @@
-// Pokémon Refrain - Custom Base Stats
+                                      
 
 (function () {
     const customStats = {
@@ -29,10 +29,10 @@
             continue;
         }
 
-        // Update the calculator's UI data.
+                                           
         calc.SPECIES[9][name].bs = { ...stats };
 
-        // Update the actual damage calculation engine.
+                                                       
         SPECIES_BY_ID[9][id].baseStats = {
             hp: stats.hp,
             atk: stats.at,

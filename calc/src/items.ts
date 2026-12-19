@@ -373,7 +373,7 @@ const FLING_10 = new Set([
   'TR91',
 ]);
 
-// TODO: move this data to the data files instead.
+                                                  
 export function getFlingPower(item?: string) {
   if (!item) return 0;
   if (['Iron Ball', 'TR43', 'TR71'].includes(item)) return 130;

@@ -55,7 +55,7 @@ class BasicBox{
         }
     }
 }
-/* Box for P1*/
+               
 class PlayerBox extends BasicBox{
     constructor(panel, props){
         super(panel, props)
@@ -99,50 +99,61 @@ class PlayerBox extends BasicBox{
     trashPokemon() {
         const maybeMultiple = this.field_trash.children();
         if (maybeMultiple.length == 0) {
-            return; //nothing to delete
+            return;                    
         }
         const numberPKM = maybeMultiple.length > 1 ? maybeMultiple.length + " Pokemon(s)" : "this Pokemon";
         if (!confirm("do you really want to remove " + numberPKM + "?")) {
             return;
         }
-        const length = maybeMultiple.length;
-        for (var i = 0; i < length; i++) {
-            const pokeTrashed = maybeMultiple[i];
-            const pokeID = +(pokeTrashed.getAttribute("data-id").split(";")[2]);
-            this.idToNode[pokeID].parentNode.removeChild(this.idToNode[pokeID])
-            this.idToNode.splice(pokeID, 1)
-            this.props.trainer.mons.splice(pokeID, 1)
-        }
-        this.field_trash.text("");
-        localStorage.setItem(GameName + "playerdex", JSON.stringify(this.props.trainer.mons));
-        // and then click to another pokemon, else its gonna make things crash
-        if (this.idToNode.length < 1) {
-            var select = $(this).closest(".panel").find("input.selector")
-            selectFirstPlayerAvailable(select)
-        } else {
-            this.idToNode[0].click()
-        }
-    }
-    clearAll(){
-        if (!confirm("This cannot be undone, are you sure?")) {
-            return;
-        }
-        for (const img of this.idToNode){
-            img.remove()
+        const indexes = Array.from(
+            maybeMultiple,
+            img => this.idToNode.indexOf(img)
+        )
+            .filter(i => i >= 0)
+            .sort((a, b) => b - a);
+
+        for (const index of indexes) {
+            this.idToNode[index].remove();
+            this.idToNode.splice(index, 1);
+            this.props.trainer.mons.splice(index, 1);
         }
 
-        this.props.trainer.mons = [];
-        this.idToNode = []
-        localStorage.setItem(GameName + "playerdex", JSON.stringify(this.props.trainer.mons));
-        /* REFRAIN V1.5 CLEAR INVENTORY WITH PLAYER POKEMON */
-        // Only reached if the existing confirmation was accepted.
-        if (window.RefrainInventorySync && typeof window.RefrainInventorySync.clear === "function") {
-            window.RefrainInventorySync.clear();
-        }
-        $('#pl-any-selection').checked = true; // first check any pokemon
-        this.props.select = getPlayerOptions()[~~(Math.random() * 1000) ].id //just to add a pseudo random thing x)
+        this.field_trash.text("");
+
+                                                
+        this.idToNode.forEach((img, i) => {
+            img.dataset.id =
+                this.props.trainer.mons[i].species + ";Player;" + i;
+
+            img.classList.remove(
+                "refrain-player-slot-one",
+                "refrain-player-slot-two"
+            );
+        });
+
+        this.refrainPlayerSlots = {one: null, two: null};
+
+        localStorage.setItem(
+            GameName + "playerdex",
+            JSON.stringify(this.props.trainer.mons)
+        );
+
+                                                          
+        const selection = this.idToNode.length
+            ? this.idToNode[0].dataset.id
+            : getPlayerOptions()[0].id;
+
+        if (this.props.select === selection)
+            this.props.setPanel();
+        else
+            this.props.select = selection;
+
+        if (this.idToNode.length)
+            this.idToNode[0].click();
     }
     saveTrainerPokemon() {
+        if (!this.props.isBoxSelection) return;
+
         var pokeName = this.props.pokemonName;
         var trainerName = this.props.trainerName|| null
         var pokeID = this.props.pokeID || 0;
@@ -159,7 +170,7 @@ class PlayerBox extends BasicBox{
     }
 }
 
-/*Box for P2*/
+              
 class TrainerBox extends BasicBox{
     constructor(panel, props){
         super(panel, props)
@@ -169,7 +180,7 @@ class TrainerBox extends BasicBox{
         this.field_rematch = panel.find('#rematches')
         this.field_alternative = panel.find('#alternatives')
         this.field_selected;
-        //this.field_notes = 
+                             
 
         this.setup()
     }
@@ -188,26 +199,26 @@ class TrainerBox extends BasicBox{
                 for (var i = 0; i < boxes.length; i++) {
                     boxes[i].innerText = "";
                 }
-                P2.trainerID = -1; //anything but 1 will trigger a changed trainer
+                P2.trainerID = -1;                                                
                 this.selectTrainer(1);
             }
         })
     }
-    // #region Set & Get
+                        
     get selected(){return this.field_selected}
     set selected(node){
         if(this.field_selected) this.field_selected.removeClass("selectedButton")
         this.field_selected = node
         this.field_selected.addClass("selectedButton")
     }
-    // #endregion
+                 
     changeTrainer() {
         this.fullRebox()
         this.rematchAlternativeShow()
     }
     selectTrainer(id) {
         this.props.trainerID = id
-        // safe check for alternative/rematch sets
+                                                  
         if (this.props.trainer && this.props.trainer.swp) {
             this.props.trainer.mons = this.props.trainer.swp;
             delete this.props.trainer.swp;
@@ -228,7 +239,7 @@ class TrainerBox extends BasicBox{
             if (+localStorage.getItem("p-notes") && this.props.trainerID != 0) restorePNotes(this.props.select);
         }
     }
-    //flag => "mons", "rem", "insane, "alt"
+                                           
     trainerTeamChange(flag, ev){
         this.selected = $(ev.target)
         var id = ev.target.dataset.id
@@ -236,13 +247,13 @@ class TrainerBox extends BasicBox{
         const trn = this.props.trainer
         switch(flag){
             case "alt":
-                // if we're in a rematch, put it down
+                                                     
                 if (trn.swp){
                     trn.mons = trn.swp;
                     delete trn.swp;
                     delete trn.flagid
                 }
-                // if we change from the base one, we need to save it in the trainer swap
+                                                                                         
                 if (!trn.trnswp){
                     trn.trnswp = {
                         trn : trn.trn,
@@ -250,10 +261,10 @@ class TrainerBox extends BasicBox{
                         rem : trn.rem,
                     }
                 }
-                // then we can change all the trainer settings to the currentrainer
-                // like taking the fork from the little kitchen inside the kitchen to replace the fork of the kitchen
-                // Jeez i plain my future self to have to understand my current code, it's very wonderlandish // Actually the comments help
-                // -1 is if the trainer want to use the 'base' one
+                                                                                   
+                                                                                                                     
+                                                                                                                                           
+                                                                  
                 if (id == -1){
                     trn.trn = trn.trnswp.trn
                     trn.mons = trn.trnswp.mons
@@ -305,7 +316,7 @@ class TrainerBox extends BasicBox{
     rematchAlternativeShow(){
         const trainer = this.props.trainer
         if (!trainer) return
-        //rematch
+                 
         if (trainer.rem){
             this.field_rematch.show()
             this.field_rematch.text("Rematches :")
@@ -319,7 +330,7 @@ class TrainerBox extends BasicBox{
         } else{
             this.field_rematch.hide()
         }
-        // alternative or insane
+                                
         if (!trainer.insane && !trainer.alt){
             this.field_alternative.hide()
             return

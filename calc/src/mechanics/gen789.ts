@@ -51,7 +51,7 @@ export function calculateSMSSSV(
   field: Field,
   defenderFriend?: Pokemon,
 ) {
-  // #region Initial
+                    
   checkAirLock(attacker, field);
   checkAirLock(defender, field);
   if (defenderFriend) checkAirLock(defenderFriend, field);
@@ -135,8 +135,8 @@ export function calculateSMSSSV(
     }
   }
 
-  // Merciless does not ignore Shell Armor, damage dealt to a poisoned Pokemon with Shell Armor
-  // will not be a critical hit (UltiMario)
+                                                                                               
+                                           
   const isCritical = !defender.hasAbility('Battle Armor', 'Shell Armor') &&
     (move.isCrit || (attacker.hasAbility('Merciless') && defender.hasStatus('psn', 'tox'))) &&
     move.timesUsed === 1;
@@ -228,7 +228,7 @@ export function calculateSMSSSV(
       type = 'Fairy';
     } else if ((isRefrigerate = attacker.hasAbility('Refrigerate') && normal)) {
       type = 'Ice';
-    } else if ((isNormalize = attacker.hasAbility('Normalize'))) { // Boosts any type
+    } else if ((isNormalize = attacker.hasAbility('Normalize'))) {                   
       type = 'Normal';
     }
     if (isGalvanize || isPixilate || isRefrigerate || isAerilate || isNormalize) {
@@ -245,7 +245,7 @@ export function calculateSMSSSV(
 
   move.type = type;
 
-  // FIXME: this is incorrect, should be move.flags.heal, not move.drain
+                                                                        
   if ((attacker.hasAbility('Triage') && move.drain) ||
       (attacker.hasAbility('Gale Wings') &&
        move.hasType('Flying') &&
@@ -288,7 +288,7 @@ export function calculateSMSSSV(
       isRingTarget
     );
   }
-// REFRAIN: Corrosion makes Poison super effective against Steel.
+                                                                 
 if (attacker.hasAbility('Corrosion') && move.hasType('Poison')) {
   if (defender.teraType === 'Steel') {
     typeEffectiveness = 2;
@@ -426,8 +426,8 @@ if (attacker.hasAbility('Corrosion') && move.hasType('Poison')) {
 
   const turnOrder = attacker.stats.spe > defender.stats.spe ? 'first' : 'last';
 
-  // #endregion
-  // #region Base Power
+               
+                       
 
   const basePower = calculateBasePowerSMSSSV(
     gen,
@@ -442,8 +442,8 @@ if (attacker.hasAbility('Corrosion') && move.hasType('Poison')) {
     return result;
   }
 
-  // #endregion
-  // #region (Special) Attack
+               
+                             
   const attack = calculateAttackSMSSSV(gen, attacker, defender, move, field, desc, isCritical);
   const attackSource = move.named('Foul Play') ? defender : attacker;
   if (move.named('Photon Geyser', 'Light That Burns The Sky') ||
@@ -459,16 +459,16 @@ if (attacker.hasAbility('Corrosion') && move.hasType('Poison')) {
         : move.category === 'Special'
           ? 'spa'
           : 'atk';
-  // #endregion
-  // #region (Special) Defense
+               
+                              
 
   const defense = calculateDefenseSMSSSV(gen, attacker, defender, move, field, desc, isCritical);
   const hitsPhysical = move.overrideDefensiveStat === 'def' || move.category === 'Physical' ||
     (move.named('Shell Side Arm') && getShellSideArmCategory(attacker, defender) === 'Physical');
   const defenseStat = hitsPhysical ? 'def' : 'spd';
 
-  // #endregion
-  // #region Damage
+               
+                   
 
   let baseDamage = getBaseDamage(attacker.level, basePower, attack, defense);
 
@@ -506,8 +506,8 @@ if (attacker.hasAbility('Corrosion') && move.hasType('Poison')) {
   if (hasTerrainSeed(defender) &&
     field.hasTerrain(defender.item!.substring(0, defender.item!.indexOf(' ')) as Terrain) &&
     SEED_BOOSTED_STAT[defender.item!] === defenseStat) {
-    // Last condition applies so the calc doesn't show a seed where it wouldn't affect the outcome
-    // (like Grassy Seed when being hit by a special move)
+                                                                                                  
+                                                          
     desc.defenderItem = defender.item;
   }
 
@@ -516,8 +516,8 @@ if (attacker.hasAbility('Corrosion') && move.hasType('Poison')) {
     desc.isCritical = isCritical;
   }
 
-  // the random factor is applied between the crit mod and the stab mod, so don't apply anything
-  // below this until we're inside the loop
+                                                                                                
+                                           
   let stabMod = 4096;
   if (attacker.hasOriginalType(move.type)) {
     stabMod += 2048;
@@ -614,7 +614,7 @@ if (attacker.hasAbility('Corrosion') && move.hasType('Poison')) {
         }
       }
 
-      // the Pokémon hits THEN the stat rises / lowers
+                                                      
       if (hasWhiteHerb && attacker.boosts[attackStat] < 0 && !usedWhiteHerb) {
         dropCount += move.dropsStats * simpleMultiplier;
         usedWhiteHerb = true;
@@ -628,7 +628,7 @@ if (attacker.hasAbility('Corrosion') && move.hasType('Poison')) {
 
   result.damage = childDamage ? [damage, childDamage] : damage;
 
-  // #endregion
+               
 
   return result;
 }
@@ -685,7 +685,7 @@ export function calculateBasePowerSMSSSV(
     break;
   case 'Hex':
   case 'Infernal Parade':
-    // Hex deals double damage to Pokemon with Comatose (ih8ih8sn0w)
+                                                                    
     basePower = move.bp * (defender.status || defender.hasAbility('Comatose') ? 2 : 1);
     desc.moveBP = basePower;
     break;
@@ -712,10 +712,10 @@ export function calculateBasePowerSMSSSV(
     break;
   case 'Assurance':
     basePower = move.bp * (defender.hasAbility('Parental Bond (Child)') ? 2 : 1);
-    // NOTE: desc.attackerAbility = 'Parental Bond' will already reflect this boost
+                                                                                   
     break;
   case 'Wake-Up Slap':
-    // Wake-Up Slap deals double damage to Pokemon with Comatose (ih8ih8sn0w)
+                                                                             
     basePower = move.bp * (defender.hasStatus('slp') || defender.hasAbility('Comatose') ? 2 : 1);
     desc.moveBP = basePower;
     break;
@@ -800,12 +800,12 @@ export function calculateBasePowerSMSSSV(
     basePower = attacker.named('Greninja-Ash') && attacker.hasAbility('Battle Bond') ? 20 : 15;
     desc.moveBP = basePower;
     break;
-  // Triple Axel's damage doubles after each consecutive hit (20, 40, 60), this is a hack
+                                                                                         
   case 'Triple Axel':
     basePower = move.hits === 2 ? 30 : move.hits === 3 ? 40 : 20;
     desc.moveBP = basePower;
     break;
-  // Triple Kick's damage doubles after each consecutive hit (10, 20, 30), this is a hack
+                                                                                         
   case 'Triple Kick':
     basePower = move.hits === 2 ? 15 : move.hits === 3 ? 30 : 10;
     desc.moveBP = basePower;
@@ -828,7 +828,7 @@ export function calculateBasePowerSMSSSV(
     'Continental Crush', 'All-Out Pummeling', 'Shattered Psyche', 'Never-Ending Nightmare',
     'Devastating Drake', 'Black Hole Eclipse', 'Corkscrew Crash', 'Twinkle Tackle'
   )) {
-    // show z-move power in description
+                                       
     desc.moveBP = move.bp;
   }
   const bpMods = calculateBPModsSMSSSV(
@@ -868,13 +868,13 @@ export function calculateBPModsSMSSSV(
 ) {
   const bpMods = [];
 
-  // Move effects
+                 
 
   let resistedKnockOffDamage =
     !defender.item ||
     (defender.named('Dialga-Origin') && defender.hasItem('Adamant Crystal')) ||
     (defender.named('Palkia-Origin') && defender.hasItem('Lustrous Globe')) ||
-    // Griseous Core for gen 9, Griseous Orb otherwise
+                                                      
     (defender.name.includes('Giratina-Origin') && defender.item.includes('Griseous')) ||
     (defender.name.includes('Arceus') && defender.item.includes('Plate')) ||
     (defender.name.includes('Genesect') && defender.item.includes('Drive')) ||
@@ -886,8 +886,8 @@ export function calculateBPModsSMSSSV(
     (defender.named('Zamazenta') && defender.hasItem('Rusted Shield') ||
     (defender.named('Venomicon-Epilogue') && defender.hasItem('Vile Vial')));
 
-  // The last case only applies when the Pokemon has the Mega Stone that matches its species
-  // (or when it's already a Mega-Evolution)
+                                                                                            
+                                            
   if (!resistedKnockOffDamage && defender.item) {
     const item = gen.items.get(toID(defender.item))!;
     resistedKnockOffDamage = !!item.megaEvolves && defender.name.includes(item.megaEvolves);
@@ -950,11 +950,11 @@ export function calculateBPModsSMSSSV(
     desc.isHelpingHand = true;
   }
 
-  // Field effects
+                  
 
   const terrainMultiplier = gen.num > 7 ? 5325 : 6144;
 
-  // REFRAIN: Misty Terrain boosts Fairy attacks by 30%.
+                                                        
   if (isGrounded(attacker, field)) {
     if ((field.hasTerrain('Electric') && move.hasType('Electric')) ||
         (field.hasTerrain('Grassy') && move.hasType('Grass')) ||
@@ -966,7 +966,7 @@ export function calculateBPModsSMSSSV(
     }
   }
 
-  // Existing terrain damage reductions.
+                                        
   if (isGrounded(defender, field)) {
     if ((field.hasTerrain('Misty') && move.hasType('Dragon')) ||
         (field.hasTerrain('Grassy') && move.named('Bulldoze', 'Earthquake'))
@@ -976,10 +976,10 @@ export function calculateBPModsSMSSSV(
     }
   }
 
-  // Abilities
-  // Abilities
+              
+              
 
-  // Use BasePower after moves with custom BP to determine if Technician should boost
+                                                                                     
   if ((attacker.hasAbility('Technician') && basePower <= 60) ||
     (attacker.hasAbility('Flare Boost') &&
       attacker.hasStatus('brn') && move.category === 'Special') ||
@@ -1015,7 +1015,7 @@ export function calculateBPModsSMSSSV(
     }
   }
 
-  // Sheer Force does not power up max moves or remove the effects (SadisticMystic)
+                                                                                   
   if (
     (attacker.hasAbility('Sheer Force') &&
       (move.secondaries || move.named('Jet Punch', 'Order Up')) && !move.isMax) ||
@@ -1051,8 +1051,8 @@ export function calculateBPModsSMSSSV(
     desc.attackerAbility = attacker.ability;
   }
 
-  // The -ate abilities already changed move typing earlier, so most checks are done and desc is set
-  // However, Max Moves also don't boost -ate Abilities
+                                                                                                    
+                                                       
   if (!move.isMax && hasAteAbilityTypeChange) {
     bpMods.push(4915);
   }
@@ -1084,7 +1084,7 @@ export function calculateBPModsSMSSSV(
     desc.alliesFainted = attacker.alliesFainted;
   }
 
-  // Items
+          
 
   if (attacker.hasItem(`${move.type} Gem`)) {
     bpMods.push(5325);
@@ -1160,7 +1160,7 @@ export function calculateAttackSMSSSV(
     desc.attackBoost = attackSource.boosts[attackStat];
   }
 
-  // unlike all other attack modifiers, Hustle gets applied directly
+                                                                    
   if (attacker.hasAbility('Hustle') && move.category === 'Physical') {
     attack = pokeRound((attack * 3) / 2);
     desc.attackerAbility = attacker.ability;
@@ -1180,7 +1180,7 @@ export function calculateAtModsSMSSSV(
 ) {
   const atMods = [];
 
-  // Slow Start also halves damage with special Z-moves
+                                                       
   if ((attacker.hasAbility('Slow Start') && attacker.abilityOn &&
        (move.category === 'Physical' || (move.category === 'Special' && move.isZ))) ||
       (attacker.hasAbility('Defeatist') && attacker.curHP() <= attacker.maxHP() / 2)
@@ -1195,7 +1195,7 @@ export function calculateAtModsSMSSSV(
      attacker.hasAbility('Flower Gift') &&
      field.hasWeather('Sun', 'Harsh Sunshine') &&
      move.category === 'Physical') ||
-    // Gorilla Tactics has no effect during Dynamax (Anubis)
+                                                            
     (attacker.hasAbility('Gorilla Tactics') && move.category === 'Physical' &&
      !attacker.isDynamaxed)) {
     atMods.push(6144);
@@ -1249,7 +1249,7 @@ export function calculateAtModsSMSSSV(
     atMods.push(2048);
     desc.defenderAbility = defender.ability;
   }
-  // Pokemon with "-of Ruin" Ability are immune to the opposing "-of Ruin" ability
+                                                                                  
   const isTabletsOfRuinActive = (defender.hasAbility('Tablets of Ruin') || field.isTabletsOfRuin) &&
     !attacker.hasAbility('Tablets of Ruin');
   const isVesselOfRuinActive = (defender.hasAbility('Vessel of Ruin') || field.isVesselOfRuin) &&
@@ -1302,7 +1302,7 @@ export function calculateAtModsSMSSSV(
   ) {
     atMods.push(8192);
     desc.attackerItem = attacker.item;
-    // Choice Band/Scarf/Specs move lock and stat boosts are ignored during Dynamax (Anubis)
+                                                                                            
   } else if (!move.isZ && !move.isMax &&
     ((attacker.hasItem('Choice Band') && move.category === 'Physical') ||
       (attacker.hasItem('Choice Specs') && move.category === 'Special'))
@@ -1339,7 +1339,7 @@ export function calculateDefenseSMSSSV(
     desc.defenseBoost = defender.boosts[defenseStat];
   }
 
-  // unlike all other defense modifiers, Sandstorm SpD boost gets applied directly
+                                                                                  
   if (field.hasWeather('Sand') && defender.hasType('Rock') && !hitsPhysical) {
     defense = pokeRound((defense * 3) / 2);
     desc.weather = field.weather;
@@ -1404,7 +1404,7 @@ export function calculateDfModsSMSSSV(
     dfMods.push(8192);
     desc.defenderAbility = defender.ability;
   }
-  // Pokemon with "-of Ruin" Ability are immune to the opposing "-of Ruin" ability
+                                                                                  
   const isSwordOfRuinActive = (attacker.hasAbility('Sword of Ruin') || field.isSwordOfRuin) &&
     !defender.hasAbility('Sword of Ruin');
   const isBeadsOfRuinActive = (attacker.hasAbility('Beads of Ruin') || field.isBeadsOfRuin) &&
@@ -1464,14 +1464,14 @@ export function calculateFinalModsSMSSSV(
 
   if (field.defenderSide.isReflect && move.category === 'Physical' &&
       !isCritical && !field.defenderSide.isAuroraVeil) {
-    // doesn't stack with Aurora Veil
+                                     
     finalMods.push(field.gameType !== 'Singles' ? 2732 : 2048);
     desc.isReflect = true;
   } else if (
     field.defenderSide.isLightScreen && move.category === 'Special' &&
     !isCritical && !field.defenderSide.isAuroraVeil
   ) {
-    // doesn't stack with Aurora Veil
+                                     
     finalMods.push(field.gameType !== 'Singles' ? 2732 : 2048);
     desc.isLightScreen = true;
   }

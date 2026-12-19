@@ -74,8 +74,8 @@ export class Pokemon implements State.Pokemon {
     this.evs = Pokemon.withDefault(gen, options.evs, gen.num >= 3 ? 0 : 252);
     this.boosts = Pokemon.withDefault(gen, options.boosts, 0, false);
 
-    // Gigantamax 'forms' inherit weight from their base species when not dynamaxed
-    // TODO: clean this up with proper Gigantamax support
+                                                                                   
+                                                         
     if (this.weightkg === 0 && !this.isDynamaxed && this.species.baseSpecies) {
       this.weightkg = gen.species.get(toID(this.species.baseSpecies))!.weightkg;
     }
@@ -107,7 +107,7 @@ export class Pokemon implements State.Pokemon {
   }
 
   maxHP(original = false) {
-    // Shedinja still has 1 max HP during the effect even if its Dynamax Level is maxed (DaWoblefet)
+                                                                                                    
     if (!original && this.isDynamaxed && this.species.baseStats.hp !== 1) {
       return Math.floor((this.rawStats.hp * (150 + 5 * this.dynamaxLevel!)) / 100);
     }
@@ -116,7 +116,7 @@ export class Pokemon implements State.Pokemon {
   }
 
   curHP(original = false) {
-    // Shedinja still has 1 max HP during the effect even if its Dynamax Level is maxed (DaWoblefet)
+                                                                                                    
     if (!original && this.isDynamaxed && this.species.baseStats.hp !== 1) {
       return Math.ceil((this.originalCurHP * (150 + 5 * this.dynamaxLevel!)) / 100);
     }
@@ -143,7 +143,7 @@ export class Pokemon implements State.Pokemon {
     return false;
   }
 
-  /** Ignores Tera type */
+                          
   hasOriginalType(...types: I.TypeName[]) {
     for (const type of types) {
       if (this.types.includes(type)) return true;

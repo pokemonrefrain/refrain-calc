@@ -1,11 +1,11 @@
-/*
-	for now only save the current trainer #p1
-*/
-/*function saveTrainerPokemon() {
-	$('#save-change').attr("hidden", true);
-	ExportPokemon($("#p1"));
-	$("#import.bs-btn").click();
-}*/
+  
+                                          
+  
+                                 
+                                        
+                         
+                             
+   
 
 function ExportPokemon(pokeInfo) {
 	var pokemon = createPokemon(pokeInfo);
@@ -219,7 +219,7 @@ function addSets(pokes) {
 		for (var j = 0; j < currentRow.length; j++) {
 			currentRow[j] = checkExeptions(currentRow[j].trim());
 			if (calc.SPECIES[9][currentRow[j].trim()] !== undefined) {
-				currentPoke =  structuredClone(calc.SPECIES[9][currentRow[j].trim()]); // prevents painfull overwrite of the pokedex
+				currentPoke =  structuredClone(calc.SPECIES[9][currentRow[j].trim()]);                                              
 				currentPoke.species = currentRow[j].trim();
 				currentPoke.item = getItem(currentRow, j + 1);
 				currentPoke.gender = getImportGender(rows[2].split(":")[1].trim())

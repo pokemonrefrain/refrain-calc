@@ -1,5 +1,5 @@
-/* dragging for the item box, note box*/
-// target elements with the "box-frame-header" class
+                                        
+                                                    
 interact('.box-frame-header').draggable({
 	inertia: true,
 	modifiers: [
@@ -15,7 +15,7 @@ interact('.box-frame-header').draggable({
 		start () {
 			document.body.classList.add("text-unselectable")
 		},
-		// call this function on every dragmove event
+		                                             
 		move: dragMoveListener,
 		end () {
 			document.body.classList.remove("text-unselectable")
@@ -27,7 +27,7 @@ interact('.box-frame-header').draggable({
 function dragMoveListener(event) {
 	var target = event.target;
 	var parent = target.parentNode;
-	// special case for the screen box frame
+	                                        
 	if (target.classList.contains("screen-box-frame")) {
 		parent = target;
 	}
@@ -46,11 +46,11 @@ window.dragMoveListener = dragMoveListener
 
 function loadPokemonList() {
 	$(".set-selector").select2({
-		//when a result is push to deal with the rendering it goes throught it function here
+		                                                                                    
 		formatResult: function (object) {
 			return object.isMon ? object.text : "<b>" + object.text + "</b>";
 		},
-		//gets called when the user type something in
+		                                             
 		query: function (query) {
 			var pageSize = 30;
 			var results = [];
@@ -69,7 +69,7 @@ function loadPokemonList() {
 				more: results.length >= query.page * pageSize
 			});
 		},
-		// gets called after the initialization
+		                                       
 		initSelection: function (element, callback) {
 			callback(getSetOptions()[1]);
 		}
@@ -77,35 +77,23 @@ function loadPokemonList() {
 }
 
 function loadTrainerList() {
-	$(".player-selector").select2({
-		//when a result is push to deal with the rendering it goes throught it function here
-		formatResult: function (object) {
-			return object.text;
-		},
-		//gets called when the user type something in
-		query: function (query) {
-			var pageSize = 30;
-			var results = [];
-			var options = getPlayerOptions();
-			for (var i = 0; i < options.length; i++) {
-				var option = options[i];
-				var pokeName = option.text.toUpperCase();
-				if (!query.term || query.term.toUpperCase().split(" ").every(function (term) {
-					return pokeName.indexOf(term) === 0 || pokeName.indexOf("-" + term) >= 0 || pokeName.indexOf(" " + term) >= 0;
-				})) {
-					results.push(option);
-				}
-			}
-			query.callback({
-				results: results.slice((query.page - 1) * pageSize, query.page * pageSize),
-				more: results.length >= query.page * pageSize
-			});
-		},
-		// gets called after the initialization
-		initSelection: function (element, callback) {
-			callback(getPlayerOptions()[0]);
-		}
-	});
+    $(".player-selector").select2({
+        formatResult: function (object) {
+            return object.text;
+        },
+        query: function (query) {
+            const pageSize = 30;
+            const results = searchPlayerOptions(query.term);
+            query.callback({
+                results: results.slice((query.page - 1) * pageSize, query.page * pageSize),
+                more: results.length > query.page * pageSize
+            });
+        },
+        initSelection: function (element, callback) {
+            const options = getPlayerOptions();
+            callback(options.find(option => option.id === element.val()) || options[0]);
+        }
+    });
 }
 
 function loadDefaultLists() {
@@ -113,7 +101,7 @@ function loadDefaultLists() {
 	loadPokemonList();
 }
 
-// keybinds
+           
 $(document).keydown(function (event) {
 	if (event.key === "Escape") {
 		settingsMenuToggle()
@@ -126,7 +114,7 @@ $(document).keydown(function (event) {
 		}
 	}
 });
-/* dragging for pokemons in boxes*/
+                                   
 function allowDrop(ev) {
 	ev.preventDefault();
 }
@@ -140,7 +128,7 @@ function drop(ev) {
 	ev.preventDefault();
 	if (ev.target.closest(".dropzone")) {
 		if (ev.target.tagName === "IMG") {
-			// swap
+			       
 			var prev1 = pokeDragged.previousElementSibling;
 			if (!prev1) {
 				ev.target.after(pokeDragged);
@@ -183,22 +171,22 @@ function truckMessage() {
 		truckMsgId = 2;
 	}
 	localStorage.setItem("truckMsg", truckMsgId);
-	//yaayy dynamic strings
+	                       
 	return typeof TRUCK_MESSAGES[truckMsgId] === 'string' ? TRUCK_MESSAGES[truckMsgId] : TRUCK_MESSAGES[truckMsgId]();
 
 }
 
 function autoAdaptFieldPerTrainer() {
 	var textTrainer = JSON.stringify(setdex[P2.trainerID].mons);
-	//$('#protectR').parent().prop("hidden", !new RegExp(/Protect/).test(textTrainer));
-	//map field regex 
+	                                                                                   
+	                  
 	var mapFR = [["srR",/Stealth Rock/],["helpingHandR", /Helping Hand/ ], ["leechSeedR",/Leech Seed/], 
 	["tailwindR",/Tailwind/], ["auroraVeilR",/Aurora Veil/], ["foresightR",/(Odor Sleuth|Foresight)/]
 	, ["flowerGiftR", /Flower Gift/], ["friendGuardR", /Friend Guard/], ["batteryR", /Battery/], ["powerSpotR", /Power Spot/]]
 	for (var i = 0; i < mapFR.length; i++) {
 		$('#'+mapFR[i][0]).parent().prop("hidden", !new RegExp(mapFR[i][1]).test(textTrainer));
 	}
-	// rejected , ["spikesR3",/\"Spikes/]
+	                                     
 }
 
 
@@ -217,7 +205,7 @@ function closeScreenCalc(id) {
 }
 function onClickScreenCalc() {
 	var screenDiv = document.createElement("div");
-	// box frame header here so it's less code in the end;
+	                                                      
 	var mon1Name = calcGateway.display.panelL.header.match(/^[^\']+/);
 	var mon2Name = calcGateway.display.panelR.header.match(/^[^\']+/);
 	screenDiv.className = "box-frame screen-box-frame box-frame-header";
@@ -268,7 +256,7 @@ function savePNotes(fullID) {
 			return
 		}
 		else if (notes === prevNotes) {
-			// i don't trigger a save over this
+			                                   
 			return
 		} else {
 			PNOTES.set(fullID, notes);
@@ -299,7 +287,7 @@ function clearAllNotes() {
 	$('#p-notes-reset').prop("checked", false);
 }
 
-var P1, P2; //Panels
+var P1, P2;         
 var calcGateway, moveAddition;
 $(document).ready(function () {
 	clearField();
@@ -321,7 +309,7 @@ $(document).ready(function () {
 	$(".move-selector").select2({
 		dropdownAutoWidth: true,
 		matcher: function (term, text) {
-			// 2nd condition is for Hidden Power
+			                                    
 			return text.toUpperCase().indexOf(term.toUpperCase()) === 0 || text.toUpperCase().indexOf(" " + term.toUpperCase()) >= 0;
 		}
 	});
@@ -341,7 +329,7 @@ $(document).ready(function () {
 		dropzone.ondrop = drop;
 		dropzone.ondragover = allowDrop;
 	}
-	// import player saved mons
+	                           
 	$("#import").click(importMonsPlayer);
 	try{
 		var savedMons = JSON.parse(localStorage.getItem(GameName + "playerdex"));
@@ -357,11 +345,11 @@ $(document).ready(function () {
 			console.warn(e)
 		}
 	}
-	//select last trainer
+	                     
 	var last = parseInt(localStorage.getItem(GameName + "trainer"));
 	if (isNaN(last)) {
 		if (setdex.length < 2){
-			//
+			  
 		} else {
 			P2.box.selectTrainer(1);
 		}
@@ -369,13 +357,13 @@ $(document).ready(function () {
 	} else {
 		P2.box.selectTrainer(last);
 	}
-	//to indicate some features to new arrivants
+	                                            
 	var isNotNew = JSON.parse(localStorage.getItem("isNotNew"))
-	if (!isNotNew) {//first time loading the page
+	if (!isNotNew) {                             
 		onFirstTime()
 		localStorage.setItem("isNotNew", true)
 	}
-	//some CSS variable;
+	                    
 	document.documentElement.style.setProperty("--spe-bor-width", "3px");
 
 	moveAddition = new MoveAddition()

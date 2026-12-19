@@ -7,7 +7,7 @@ function sortPokemon(a, b) {
 }
 
 
-//returns false if there is no collusion detected
+                                                 
 function checkCollisionPersonality(person){
 	var monList = P1.trainer.mons
 	for (i in monList){
@@ -50,9 +50,9 @@ function dispatchPlayerMon(list) {
     for (const poke of list) {
         if (!poke || !poke.species) continue;
 
-        // Match ONLY the exact Pokemon species.
-        // Pichu and Pikachu are distinct.
-        // Regional forms are also distinct.
+                                                
+                                          
+                                            
         let index = playerMons.findIndex(
             existing =>
                 existing &&
@@ -60,8 +60,8 @@ function dispatchPlayerMon(list) {
         );
 
         if (index !== -1) {
-            // Replace the existing Pokemon's complete data.
-            // Retain its internal identity where possible.
+                                                            
+                                                           
             const existing = playerMons[index];
 
             if (existing.person) {
@@ -72,9 +72,9 @@ function dispatchPlayerMon(list) {
 
             playerMons[index] = poke;
 
-            // Update the existing sprite in place.
-            // Preserve whether it is stored in Team,
-            // Box, or Box 2.
+                                                   
+                                                     
+                             
             const image = box.idToNode[index];
 
             if (image) {
@@ -86,14 +86,14 @@ function dispatchPlayerMon(list) {
             }
 
         } else {
-            // New species: append a new Pokemon.
+                                                 
             ensureUniquePerson(poke);
 
             index = playerMons.length;
 
             playerMons.push(poke);
 
-            // New imports always enter the main Box.
+                                                     
             box.addBoxed(poke, index, box.mainBox);
         }
 
@@ -102,20 +102,20 @@ function dispatchPlayerMon(list) {
         }
     }
 
-    // Save the complete updated player collection.
+                                                   
     localStorage.setItem(
         GameName + "playerdex",
         JSON.stringify(playerMons)
     );
 
-    // Display the imported Pokemon in the stat editor.
+                                                       
     if (firstImportedIndex !== null) {
         const selection =
             playerMons[firstImportedIndex].species +
             ";Player;" + firstImportedIndex;
 
         if (P1.select === selection) {
-            // Force a refresh after an in-place overwrite.
+                                                           
             P1.setPanel();
         } else {
             P1.select = selection;
@@ -177,7 +177,8 @@ function importMonsPlayer() {
 	var text = document.getElementById("import-zone");
 	var monsList = addSets(text.value);
 	dispatchPlayerMon(monsList);
-	setHighestLevelMon()
+	if (typeof setHighestLevelMon === "function")
+	    setHighestLevelMon();
 	text.value = "";
 }
 $("#exportL").click(function () {
@@ -265,7 +266,7 @@ function getStats(currentPoke, rows, offset) {
 		}
 
 		currentNature = rows[x] ? rows[x].trim().split(" ") : '';
-		if (currentNature[1] == "Nature" && currentNature[2] !== "Power") { // edge case with the move nature power that overwrite nature
+		if (currentNature[1] == "Nature" && currentNature[2] !== "Power") {                                                              
 			currentPoke.nature = currentNature[0];
 		}
 	}
@@ -324,7 +325,7 @@ function addSets(pokes) {
 		for (var j = 0; j < currentRow.length; j++) {
 			currentRow[j] = checkExeptions(currentRow[j].trim());
 			if (calc.SPECIES[9][currentRow[j].trim()] !== undefined) {
-				currentPoke =  structuredClone(calc.SPECIES[9][currentRow[j].trim()]); // prevents painfull overwrite of the pokedex
+				currentPoke =  structuredClone(calc.SPECIES[9][currentRow[j].trim()]);                                              
 				currentPoke.species = currentRow[j].trim();
 				currentPoke.item = getItem(currentRow, j + 1);
 				currentPoke.gender = getImportGender(rows[2].split(":")[1].trim())
@@ -382,8 +383,11 @@ function checkExeptions(poke) {
 
 }
 function saveTrigger (ev) {
+                                                   
+    if (!P1 || !P1.isBoxSelection) return;
+
 	var isUser = ev.originalEvent ? ev.originalEvent.isTrusted : false;
-	if (isUser || ev.added) { //ev.added is for the moves buttons
+	if (isUser || ev.added) {                                    
 		$('#save-change').attr("hidden", false);
 	}
 }

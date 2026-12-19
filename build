@@ -7,14 +7,14 @@ const crypto = require('crypto');
 
 const rootDir = '.';
 
-// update version
+                 
 function makeCachebuster(template, output) {
 	let indexContents = fs.readFileSync(path.resolve(rootDir, template), {encoding: 'utf8'});
 
-	// add hashes to js and css files
+	                                 
 	process.stdout.write("Updating hashes... ");
 	indexContents = indexContents.replace(/(src|href)="\.\/(.*?)\?[a-z0-9]*?"/g, function (a, b, c) {
-		let hash = Math.random(); // just in case creating the hash fails
+		let hash = Math.random();                                        
 		try {
 			const filename = c.replace('//play.pokemonshowdown.com/', '../../play.pokemonshowdown.com/');
 			const fstr = fs.readFileSync(path.resolve(rootDir, 'dist', filename), 'utf8');
@@ -36,7 +36,7 @@ function cpdir(src, dest) {
 		if (e.code != 'EEXIST') throw e;
 	}
 	for (const file of fs.readdirSync(src)) {
-		// Exclude local backups, reports, and editor project files from static releases.
+		                                                                                 
 		if (/\.bak$|\.backup[.-]|-backup-|\.before-inventory-clear-|\.pre-magneton-|\.xcf$/i.test(file)
 			|| file === "trainer_import_audit.tsv" || file === "trainer_import_warnings.txt") continue;
 		var current = fs.lstatSync(path.join(src, file));

@@ -1,6 +1,6 @@
-/*	THIS FILE CONTAINS ALL THE IMPORTANT GLOBAL VARIABLE FOR THE UI
-	as well as the initialization / setup
-*/
+                                                                  
+                                      
+  
 
 
 var LEGACY_STATS_RBY = ["hp", "at", "df", "sl", "sp"];

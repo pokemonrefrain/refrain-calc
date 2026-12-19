@@ -6,7 +6,7 @@ export interface MoveData {
 
   readonly type: I.TypeName;
   readonly category?: I.MoveCategory;
-  // readonly flags?: I.MoveFlags;
+                                  
   readonly secondaries?: boolean;
   readonly target?: I.MoveTarget;
   readonly recoil?: [number, number];
@@ -32,7 +32,7 @@ export interface MoveData {
   readonly zp?: number;
   readonly maxPower?: number;
 
-  // FIXME: migrate these to flags (above) instead
+                                                  
   readonly makesContact?: boolean;
   readonly isPunch?: boolean;
   readonly isBite?: boolean;
@@ -4296,7 +4296,7 @@ const SV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
     category: 'Physical',
     zp: 180,
     maxPower: 90,
-    makesContact: true, // Deals 1.3x on super effective
+    makesContact: true,                                 
   },
   'Combat Torque': {
     bp: 100,
@@ -4342,7 +4342,7 @@ const SV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
     category: 'Special',
     zp: 180,
     maxPower: 130,
-    makesContact: true, // deals 1.3x on super effective
+    makesContact: true,                                 
   },
   'Esper Wing': {
     bp: 80,
@@ -4430,7 +4430,7 @@ const SV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
     makesContact: true,
     isPunch: true,
     priority: 1,
-    // Sheer Force boost implemented in gen789.ts
+                                                 
   },
   'Kowtow Cleave': {
     bp: 85,
@@ -4519,7 +4519,7 @@ const SV_PATCH: {[name: string]: DeepPartial<MoveData>} = {
     zp: 160,
     maxPower: 130,
     isPulse: true,
-    // Sheer Force boost implemented in gen789.ts
+                                                 
   },
   'Population Bomb': {
     bp: 20,
@@ -4842,7 +4842,7 @@ class Move implements I.Move {
     this.id = toID(name);
     this.name = name as I.MoveName;
 
-    // TODO: remove this once MoveData is migrated to flags and Object.assign just handles this
+                                                                                               
     this.flags = {};
     if (data.makesContact) this.flags.contact = 1;
     if (data.isPunch) this.flags.punch = 1;

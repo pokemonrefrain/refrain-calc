@@ -4,7 +4,7 @@ import {Move} from './move';
 import {Pokemon} from './pokemon';
 import {Damage, damageRange} from './result';
 import {error} from './util';
-// NOTE: This needs to come last to simplify bundling
+                                                     
 import {isGrounded} from './mechanics/util';
 
 export interface RawDesc {
@@ -157,7 +157,7 @@ export function getRecovery(
   return {recovery, text};
 }
 
-// TODO: return recoil damage as exact HP
+                                         
 export function getRecoil(
   gen: Generation,
   attacker: Pokemon,
@@ -239,8 +239,8 @@ export function getRecoil(
   } else if (move.struggleRecoil) {
     recoil = notation === '%' ? 12 : 25;
     text = '25% struggle damage';
-    // Struggle recoil is actually rounded down in Gen 4 per DaWoblefet's research, but until we
-    // return recoil damage as exact HP the best we can do is add some more text to this effect
+                                                                                                
+                                                                                               
     if (gen.num === 4) text += ' (rounded down)';
   } else if (move.mindBlownRecoil) {
     recoil = notation === '%' ? 24 : 50;
@@ -269,7 +269,7 @@ export function getKOChance(
     return {chance: 0, n: 0, text: ''};
   }
 
-  // Code doesn't really work if these aren't set.
+                                                  
   if (move.timesUsed === undefined) move.timesUsed = 1;
   if (move.timesUsedWithMetronome === undefined) move.timesUsedWithMetronome = 1;
 
@@ -282,8 +282,8 @@ export function getKOChance(
   const toxicCounter =
      defender.hasStatus('tox') && !defender.hasAbility('Magic Guard') ? defender.toxicCounter : 0;
 
-  // multi-hit moves have too many possibilities for brute-forcing to work, so reduce it
-  // to an approximate distribution
+                                                                                        
+                                   
   let qualifier = '';
   if (move.hits > 1) {
     qualifier = 'approx. ';
@@ -303,9 +303,9 @@ export function getKOChance(
       damage, defender.curHP() - hazards.damage, 0, 1, 1, defender.maxHP(), toxicCounter
     );
     if (chance === 1) {
-      return {chance, n: 1, text: `guaranteed OHKO${hazardsText}`}; // eot wasn't considered
+      return {chance, n: 1, text: `guaranteed OHKO${hazardsText}`};                         
     } else if (chance > 0) {
-      // note: still not accounting for EOT due to poor eot damage handling
+                                                                           
       return {
         chance,
         n: 1,
@@ -313,13 +313,13 @@ export function getKOChance(
       };
     }
 
-    // Parental Bond's combined first + second hit only is accurate for chance to OHKO, for
-    // multihit KOs its only approximated. We should be doing squashMultihit here instead of
-    // pretending we ar emore accurate than we are, but just throwing on an qualifer should be
-    // sufficient.
+                                                                                           
+                                                                                            
+                                                                                              
+                  
     if (damage.length === 256) {
       qualifier = 'approx. ';
-      // damage = squashMultihit(gen, damage, move.hits, err);
+                                                              
     }
 
     for (let i = 2; i <= 4; i++) {
@@ -414,18 +414,18 @@ export function getKOChance(
 }
 
 function combine(damage: Damage) {
-  // Fixed Damage
+                 
   if (typeof damage === 'number') return [damage];
-  // Standard Damage
+                    
   if (damage.length > 2) {
     if (damage[0] > damage[damage.length - 1]) damage = damage.slice().sort() as number[];
     return damage as number[];
   }
-  // Fixed Parental Bond Damage
+                               
   if (typeof damage[0] === 'number' && typeof damage[1] === 'number') {
     return [damage[0] + damage[1]];
   }
-  // Parental Bond Damage
+                         
   const d = damage as [number[], number[]];
   const combined = [];
   for (let i = 0; i < d[0].length; i++) { // eslint-disable-line
@@ -558,7 +558,7 @@ function getEndOfTurn(
 
   if (field.defenderSide.isSeeded) {
     if (!defender.hasAbility('Magic Guard')) {
-      // 1/16 in gen 1, 1/8 in gen 2 onwards
+                                            
       damage -= Math.floor(defender.maxHP() / (gen.num >= 2 ? 8 : 16));
       texts.push('Leech Seed damage');
     }
@@ -829,7 +829,7 @@ function squashMultihit(gen: Generation, d: number[], hits: number, err = true) 
     if (hits > 1) {
       error(err, `Unexpected # of hits for Parental Bond: ${hits}`);
     }
-    // FIXME: Come up with a better Parental Bond approximation
+                                                               
     const r: number[] = [];
     for (let i = 0; i < 16; i++) {
       let val = 0;
@@ -934,7 +934,7 @@ function buildDescription(description: RawDesc, attacker: Pokemon, defender: Pok
   }
   output += description.defenderName;
   if (description.weather && description.terrain) {
-    // do nothing
+                 
   } else if (description.weather) {
     output += ' in ' + description.weather;
   } else if (description.terrain) {
@@ -970,8 +970,8 @@ function getDescriptionLevels(attacker: Pokemon, defender: Pokemon) {
       defender.level === 100 ? '' : `Lvl ${defender.level}`,
     ];
   }
-  // There's an argument for showing any level thats not 100, but VGC and LC players
-  // probably would rather not see level cruft in their calcs
+                                                                                    
+                                                             
   const elide = [100, 50, 5].includes(attacker.level);
   const level = elide ? '' : `Lvl ${attacker.level}`;
   return [level, level];

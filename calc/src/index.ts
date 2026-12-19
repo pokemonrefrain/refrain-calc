@@ -1,60 +1,60 @@
-// When using this library in the browser, a bundler like Webpack should be
-// used to encapsulate the various interdependencies between internal packages.
-// However, if you are requiring contents of this package in HTML <script>
-// tags, the following loading order is required:
-//
-//   - util.js
-//   - stats.js
-//
-//   - data/species.js
-//   - data/types.js
-//   - data/natures.js
-//   - data/abilities.js
-//   - data/moves.js
-//   - data/items.js
-//   - data/index.js
-//
-//   - pokemon.js
-//   - field.js
-//   - move.js
-//   - items.js
-//
-//   - mechanics/util.js
-//   - mechanics/gen78.js
-//   - mechanics/gen56.js
-//   - mechanics/gen4.js
-//   - mechanics/gen3.js
-//   - mechanics/gen12.js
-//
-//   - calc.js
-//   - desc.js
-//   - result.ts
-//
-//   - adaptable.js
-//   - index.js
-//
-// Furthermore, before anything is loaded, the following is required:
-//
-// <script type="text/javascript">
-//		var calc = exports = {};
-//		function require() { return exports; };
-//	</script>
+                                                                           
+                                                                               
+                                                                          
+                                                 
+  
+              
+               
+  
+                      
+                    
+                      
+                        
+                    
+                    
+                    
+  
+                 
+               
+              
+               
+  
+                        
+                         
+                         
+                        
+                        
+                         
+  
+              
+              
+                
+  
+                   
+               
+  
+                                                                     
+  
+                                  
+                            
+                                           
+            
 
-// If we're not being used as a module we're just going to rely on globals and
-// that the correct loading order being followed.
+                                                                              
+                                                 
 
 import {Generations} from './data';
 import {State} from './state';
 import * as I from './data/interface';
 import * as A from './adaptable';
 
-// The loading strategy outlined in the comment above breaks in the browser when we start reusing
-// names as we're doing here with our shim overrides. Because exporting calculate below tramples
-// A.calculate, this ends up infinitely calling itself. As a workaround we save the original value
-// of A.calculate (which would be exports.calculate if files are loaded as outlined above) so that
-// we can call that instead.
-//
-// This is obviously kludge, use a bundler kids.
+                                                                                                 
+                                                                                                
+                                                                                                  
+                                                                                                  
+                            
+  
+                                                
 const Acalculate = exports.calculate;
 
 export function calculate(

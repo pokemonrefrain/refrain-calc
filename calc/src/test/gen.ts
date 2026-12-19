@@ -88,8 +88,8 @@ class Items implements I.Items {
   get(name: string) {
     if (this.dex.gen < 2) return undefined;
     let item = this.dex.items.get(name);
-    // Enigma Berry is Unobtainable in Gen 3, but the damage calc supports Unobtainable data and
-    // needs the naturalGift data which is only defined in Gen 4.
+                                                                                                
+                                                                 
     if (this.dex.gen === 3 && item.id === 'enigmaberry') {
       item = this.dex.forGen(4).items.get('enigmaberry');
     }
@@ -276,7 +276,7 @@ class Species implements I.Species {
   }
 }
 
-// Custom Move placeholder
+                          
 function NoMove(dex: D.ModdedDex) {
   return new Move({
     id: 'nomove' as I.ID,
@@ -341,7 +341,7 @@ class Specie implements I.Specie {
     } else if (species.baseSpecies !== this.name) {
       this.baseSpecies = species.baseSpecies as I.SpeciesName;
     }
-    // TODO: clean this up with proper Gigantamax support
+                                                         
     if (dex.gen === 8 && species.canGigantamax &&
         !(species.id.startsWith('toxtricity') || species.id.startsWith('urshifu'))) {
       const formes = this.otherFormes || [];
@@ -353,7 +353,7 @@ class Specie implements I.Specie {
   }
 }
 
-// Custom Aegislash forme
+                         
 function AegislashBoth(dex: D.ModdedDex) {
   const shield = dex.species.get('aegislash')!;
   const blade = dex.species.get('aegislashblade')!;
@@ -408,7 +408,7 @@ export class Types implements I.Types {
   }
 
   get(name: string) {
-    // toID('???') => '', as do many other things, but returning the '???' type seems appropriate :)
+                                                                                                    
     return this.byID[toID(name)];
   }
 
@@ -504,7 +504,7 @@ function exists(val: D.Ability| D.Item | D.Move | D.Species | D.Type, gen: I.Gen
     if (gen > 8 && val.isNonstandard === 'Unobtainable') return true;
   }
   if (gen >= 6 && ['floetteeternal'].includes(val.id)) return true;
-  // TODO: clean this up with proper Gigantamax support
+                                                       
   if (val.isNonstandard && !['CAP', 'Unobtainable', 'Gigantamax'].includes(val.isNonstandard)) {
     return false;
   }

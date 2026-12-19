@@ -1,14 +1,14 @@
-/*function calcMedian(arr) {
-    if (!arr.length) return arr
-    var half = Math.floor(arr.length / 2);
-    arr.sort(function(a, b) { return a - b;});
+                            
+                               
+                                          
+                                              
 
-    if (arr.length % 2) {
-        return arr[half];
-    } else {
-        return (arr[half] + arr[half]) / 2.0;
-    }
-}*/
+                         
+                         
+            
+                                             
+     
+   
 
 class MoveAddition{
     constructor(){
@@ -32,12 +32,12 @@ class MoveAddition{
     toggle(){
         var frame = document.getElementById("calcadd-box-frame");
         frame.toggleAttribute("hidden")
-        /*var state = frame.getAttribute("hidden") === "" ? false : true;
-        if (state){
+                                                                         
+                   
     
-        } else {
+                
             
-        }*/
+           
     }
     add(){
         const selected = calcGateway.display.selected

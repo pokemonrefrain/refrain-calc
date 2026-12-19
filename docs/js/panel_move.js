@@ -16,7 +16,7 @@ class panelMove{
         this.field_metronome = div.find(".metronome")
         this.setup()
     }
-    // #region getters & setters
+                                
     get name(){return this.field_select.val()}
     set name(val){
         this.field_select.val(val)
@@ -41,10 +41,10 @@ class panelMove{
         return 1
     }
     set metronome(val){this.field_metronome.val(val)}
-    // #endregion
+                 
     setup(){
         this.field_basePower.keyup(()=>{
-            this.basePower = Math.max(0, Math.min(65535,this.basePower)) //sanitize
+            this.basePower = Math.max(0, Math.min(65535,this.basePower))           
         })
         this.field_select.change(()=>{
             this.setMove(this.name)
@@ -53,10 +53,15 @@ class panelMove{
     }
     setMove(moveName) {
         this.name = moveName
-        // Resolve bare Hidden Power before reading the move data. Otherwise,
-        // an exception during the conversion leaves the other 3 moves stale.
+                                                                             
+                                                                             
         this.autoCorrectHiddenPower()
-        const move = window.moves[this.name] || window.moves[moveName]
+        let move = window.moves[this.name] || window.moves[moveName];
+        if (!move) {
+            console.warn("Unavailable move:", moveName);
+            this.name = "(No Move)";
+            move = window.moves[this.name];
+        }
         this.basePower = move.bp
         this.type = move.type
         this.category = move.category

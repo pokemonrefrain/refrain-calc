@@ -55,7 +55,7 @@ function deserializeColorCodingSets(){
 
 $(document).ready(function () {
     try{
-        // button for opening / closing the settings
+                                                    
         $('#open-settings-box').click(settingsMenuToggle);
         $('#close-settings-box').click(settingsMenuToggle);
 
@@ -65,7 +65,7 @@ $(document).ready(function () {
         $('#blahaj-theme').change(themeSelection);
         $('#sepia-theme').change(themeSelection);
 
-        // radio input
+                      
         offOnSettings([
             {
                 selectors: [$('#double-two'),$('#double-one')],
@@ -137,9 +137,9 @@ $(document).ready(function () {
                 },
             },
         ])
-        // checkboxes
+                     
         $('#p-notes-reset').change(clearAllNotes);
-        //color coding
+                      
         $('#cd-intimidate').change(colorCodingSets);
         $('#cd-guts').change(colorCodingSets);
         $('#cc-spe-border').change(colorCodingSets);
@@ -153,21 +153,21 @@ $(document).ready(function () {
     }
 
 });
-/*
-    this util function, is just a glorified wrapper for settings that are just on/off radio buttons
-    althought it might not be as readable, its aim is to force me to be standard
-    @options : [
-        selectors: [jquery node,],
-        event: @string of any jquery event",
-        default: @number of the jquery node to be default, 
-        name: @string of the localstorage string,
-        func: @callback that at least change the local storage string
-    ]
-*/
+  
+                                                                                                   
+                                                                                
+                
+                                  
+                                            
+                                                           
+                                                 
+                                                                     
+     
+  
 function offOnSettings(options){
     for (const opt of options){
         try{
-            // the order is based on the principle that ON is at the right
+                                                                          
             for (const slc of opt.selectors){
                 slc[opt.event](opt.func)
             }

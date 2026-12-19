@@ -802,7 +802,7 @@ describe('calc', () => {
           55725, 56380, 57036, 57691,
           58347, 59003, 59658, 60314,
           60969, 61625, 62281, 62936,
-          63592, 64247, 64903, 23, // <- overflow: 65559 & 0xFFFF
+          63592, 64247, 64903, 23,                               
         ]);
       });
 
@@ -810,8 +810,8 @@ describe('calc', () => {
         let kyogre = Pokemon('Kyogre', {
           ability: 'Water Bubble',
           item: 'Choice Specs',
-          curHP: 340, // we need 149 base power Water Spout
-          ivs: {spa: 6}, // we need 311 Spa
+          curHP: 340,                                      
+          ivs: {spa: 6},                   
           boosts: {spa: 6},
         });
         const wynaut = Pokemon('Wynaut', {level: 1, boosts: {spd: -6}});
@@ -941,33 +941,33 @@ describe('calc', () => {
           );
         });
         test('Electro Drift/Collision Course boost on Super Effective hits', () => {
-          const attacker = Pokemon('Arceus'); // same stats in each offense, does not get stab on fighting or electric
-          let defender = Pokemon('Mew'); // neutral to both
+          const attacker = Pokemon('Arceus');                                                                         
+          let defender = Pokemon('Mew');                   
           const calc = (move = Move('Electro Drift')) => calculate(attacker, defender, move).range();
-          // 1x effectiveness should be identical to just using a 100 BP move
+                                                                             
           const neutral = calc();
           const fusionBolt = Move('Fusion Bolt');
           expect(calc(fusionBolt)).toEqual(neutral);
-          // 2x effectiveness
+                             
           defender = Pokemon('Manaphy');
           const se = calc();
-          // expect some sort of boost compared to the control
+                                                              
           expect(calc(fusionBolt)).not.toEqual(se);
-          // tera should be able to revoke the boost
+                                                    
           defender.teraType = 'Normal';
           expect(calc()).toEqual(neutral);
-          // check if secondary type resist is handled
-          const cc = Move('Collision Course'); // Fighting type
-          defender = Pokemon('Jirachi'); // Steel / Psychic is neutral to fighting, so no boost
+                                                      
+          const cc = Move('Collision Course');                 
+          defender = Pokemon('Jirachi');                                                       
           expect(calc(cc)).toEqual(neutral);
-          // tera should cause the boost to be applied
+                                                      
           defender.teraType = 'Normal';
           expect(calc(cc)).toEqual(se);
         });
         function testQP(ability: string, field?: {weather?: Weather; terrain?: Terrain}) {
           test(`${ability} should take into account boosted stats by default`, () => {
             const attacker = Pokemon('Iron Leaves', {ability, boosts: {spa: 6}});
-            // highest stat = defense
+                                     
             const defender = Pokemon('Iron Treads', {ability, boosts: {spd: 6}});
 
             let result = calculate(attacker, defender, Move('Leaf Storm'), Field(field)).rawDesc;
@@ -982,7 +982,7 @@ describe('calc', () => {
         function testQPOverride(ability: string, field?: {weather?: Weather; terrain?: Terrain}) {
           test(`${ability} should be able to be overridden with boostedStat`, () => {
             const attacker = Pokemon('Flutter Mane', {ability, boostedStat: 'atk', boosts: {spa: 6}});
-            // highest stat = defense
+                                     
             const defender = Pokemon('Walking Wake', {ability, boostedStat: 'def', boosts: {spd: 6}});
 
             let result = calculate(attacker, defender, Move('Leaf Storm'), Field(field)).rawDesc;
