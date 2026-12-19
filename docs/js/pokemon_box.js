@@ -151,6 +151,28 @@ class PlayerBox extends BasicBox{
         if (this.idToNode.length)
             this.idToNode[0].click();
     }
+    clearAll() {
+        if (!confirm("Clear all imported player Pokemon? This cannot be undone.")) return;
+
+        const wasBoxSelection = this.props.isBoxSelection;
+        const species = this.props.pokemonName;
+
+        setdex[0].mons.length = 0;
+        localStorage.removeItem(GameName + "playerdex");
+
+        this.idToNode.forEach(img => { if (img) img.remove(); });
+        this.panel.find("img[data-id]").remove();
+        this.idToNode = [];
+        this.refrainPlayerSlots = {one: null, two: null};
+
+        $("#save-change").prop("hidden", true);
+
+        if (wasBoxSelection) {
+            this.props.select = pokedex[species] ? species : getPlayerOptions()[0].id;
+        } else {
+            calcGateway.calcTrigger();
+        }
+    }
     saveTrainerPokemon() {
         if (!this.props.isBoxSelection) return;
 
