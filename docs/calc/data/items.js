@@ -531,6 +531,7 @@ var SV = SS.concat([
     'Lustrous Globe',
     'Griseous Core',
     'Strange Ball',
+    'Fairy Feather',
 ]);
 var BERRIES = {
     'Aguav Berry': { t: 'Dragon', p: 80 },

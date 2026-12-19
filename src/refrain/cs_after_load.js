@@ -1089,7 +1089,7 @@ row.slots.forEach(monIndex => {
                 img.alt = entry.name;
                 img.dataset.id = option ? option.value : "";
                 const imagePath = icons.get(normalizedName(entry.name));
-                img.src = imagePath ? "https://raw.githubusercontent.com/msikma/pokesprite/master/items/" + imagePath + ".png" : FALLBACK_ICON;
+                img.src = imagePath ? getItemIconUrl(imagePath) : FALLBACK_ICON;
                 img.onerror = function () { this.onerror = null; this.src = FALLBACK_ICON; };
                 if (option) {
                     img.tabIndex = 0;

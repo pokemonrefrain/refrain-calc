@@ -484,6 +484,7 @@ const SV = SS.concat([
   'Lustrous Globe',
   'Griseous Core',
   'Strange Ball',
+  'Fairy Feather',
 ]);
 
 const BERRIES: {[berry: string]: {t: I.TypeName; p: number}} = {

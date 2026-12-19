@@ -43,6 +43,7 @@ export function getItemBoostType(item: string | undefined) {
   case 'Twisted Spoon':
     return 'Psychic';
   case 'Pixie Plate':
+  case 'Fairy Feather':
     return 'Fairy';
   case 'Sky Plate':
   case 'Sharp Beak':
@@ -290,6 +291,7 @@ const FLING_30 = new Set([
 ]);
 const FLING_10 = new Set([
   'Air Balloon',
+  'Fairy Feather',
   'Berry Sweet',
   'Choice Band',
   'Choice Scarf',
